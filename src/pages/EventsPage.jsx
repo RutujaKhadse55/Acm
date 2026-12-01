@@ -1,15 +1,27 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import EventDetailsModal from '../components/EventDetailsModal';
 
 // ─── Event Data ────────────────────────────────────────────────────────────────
 const EVENTS = [
   {
     id: 1,
     title: 'Logica 2.0',
+    subtitle: 'Flagship Logic, Aptitude & Algorithmic Problem-Solving Competition',
     date: '2023',
     location: 'JSPM RSCOE, Pune',
+    format: 'Multi-Round Coding & Logic Contest',
+    organizer: 'ACM RSCOE Student Chapter',
     description:
       'Logica 2.0 is ACM RSCOE\'s flagship logic and problem-solving competition, challenging participants with intricate puzzles, algorithmic thinking rounds, and real-world coding scenarios. A high-energy event that tests both creativity and technical depth.',
+    detailedSummary:
+      'Designed to sharpen analytical thinking beyond textbook syntax, Logica 2.0 brought together problem-solvers across departments for progressive rounds combining brainteasers, debugging sprints, and competitive coding challenges.',
+    highlights: [
+      'Progressive rounds testing logical reasoning, puzzle decoding, and algorithmic efficiency',
+      'Time-bound problem-solving atmosphere built to mirror real technical interviews',
+      'Active participation from aspiring coders and engineering students across campus',
+    ],
+    topics: ['Algorithms', 'Logical Reasoning', 'Problem Solving', 'Coding'],
     image: '/Images/Logica2.0/Logica1.jpg',
     gallery: [
       '/Images/Logica2.0/Logica1.jpg',
@@ -26,10 +38,21 @@ const EVENTS = [
   {
     id: 2,
     title: 'Pradyot',
+    subtitle: 'Annual Technical Symposium & Inter-College Showcase',
     date: '2023',
     location: 'JSPM RSCOE, Pune',
+    format: 'Technical Symposium',
+    organizer: 'ACM RSCOE Student Chapter',
     description:
       'Pradyot is ACM RSCOE\'s annual technical symposium — a celebration of innovation, engineering, and student talent. Packed with workshops, project exhibitions, expert talks, and exciting inter-college competitions across multiple domains.',
+    detailedSummary:
+      'Pradyot created a vibrant platform where student builders presented prototypes, competed in technical tracks, and engaged directly with peers and mentors on emerging engineering practices.',
+    highlights: [
+      'Student project exhibitions highlighting practical software and engineering builds',
+      'Expert talks and interactive technical tracks spanning multiple computing domains',
+      'Inter-college competitive spirit celebrating creativity and teamwork',
+    ],
+    topics: ['Symposium', 'Project Expo', 'Tech Talks', 'Competitions'],
     image: '/Images/Pradyot/Pradyot1.jpg',
     gallery: [
       '/Images/Pradyot/Pradyot1.jpg',
@@ -44,12 +67,24 @@ const EVENTS = [
   {
     id: 3,
     title: 'Pradyot 2.0',
+    subtitle: 'Expanded Second Edition of ACM RSCOE\'s Flagship Symposium',
     date: '2024',
     location: 'JSPM RSCOE, Pune',
+    format: 'Annual Tech Symposium & Showcase',
+    organizer: 'ACM RSCOE Student Chapter',
     description:
       'The second edition of Pradyot returned bigger and bolder, featuring expanded competition tracks, a dedicated project showcase arena, and guest lectures from industry professionals. A landmark event on the RSCOE academic calendar.',
+    detailedSummary:
+      'Building on the success of its inaugural edition, Pradyot 2.0 elevated the scale with curated industry sessions, live project demonstrations, and high-energy technical contests.',
+    highlights: [
+      'Dedicated project showcase arena spotlighting student-built innovations',
+      'Guest lectures from industry professionals sharing real-world engineering insights',
+      'Expanded multi-track competitions across software, logic, and design',
+    ],
+    topics: ['Innovation', 'Industry Talks', 'Project Showcase', 'Symposium'],
     image: '/Images/Pradyot_2.0/pradyot_2.0.png',
     gallery: [
+      '/Images/Pradyot_2.0/pradyot_2.0.png',
       '/Images/Pradyot_2.0/1.jpg',
       '/Images/Pradyot_2.0/2.jpg',
       '/Images/Pradyot_2.0/3.jpg',
@@ -64,10 +99,21 @@ const EVENTS = [
   {
     id: 4,
     title: 'UIPath Workshop',
+    subtitle: 'Hands-On Robotic Process Automation (RPA) Bootcamp',
     date: '2023',
     location: 'FY Seminar Hall, RSCOE',
+    format: 'Hands-On Technical Workshop',
+    organizer: 'ACM RSCOE Student Chapter',
     description:
       'A hands-on RPA (Robotic Process Automation) workshop powered by UIPath, teaching students to automate repetitive workflows, build bots, and explore enterprise automation tools. Participants left with real project experience and industry certificates.',
+    detailedSummary:
+      'Students learned the foundations of Robotic Process Automation step-by-step inside UIPath Studio — designing automated workflows, handling data extraction, and testing live software bots during guided lab exercises.',
+    highlights: [
+      'Live guided automation workflow creation using UIPath Studio',
+      'Practical use cases demonstrating enterprise RPA and bot orchestration',
+      'Hands-on project experience with industry-recognized participation certificates',
+    ],
+    topics: ['RPA', 'UIPath', 'Automation', 'Workflows'],
     image: '/Images/UIPath/ui1.jpg',
     gallery: [
       '/Images/UIPath/ui1.jpg',
@@ -83,10 +129,21 @@ const EVENTS = [
   {
     id: 5,
     title: 'TechExplore',
+    subtitle: 'Exploring Emerging Technologies Through Demos & Rapid Challenges',
     date: '2025',
     location: 'JSPM RSCOE, Pune',
+    format: 'Tech Discovery & Interactive Event',
+    organizer: 'ACM RSCOE Student Chapter',
     description:
       'TechExplore is an exploration-driven event encouraging students to discover emerging technologies through live demos, rapid-fire challenges, and peer-to-peer learning sessions. From AR/VR to blockchain, participants dived deep into cutting-edge tech.',
+    detailedSummary:
+      'Curated for curious minds eager to look beyond standard coursework, TechExplore combined interactive tech showcases, rapid-fire knowledge rounds, and collaborative discussions around next-generation computing domains.',
+    highlights: [
+      'Live technology demonstrations spanning emerging software and hardware trends',
+      'Rapid-fire technical challenges fostering quick thinking and collaboration',
+      'Peer-to-peer learning environment encouraging hands-on experimentation',
+    ],
+    topics: ['Emerging Tech', 'AR/VR', 'Blockchain', 'Live Demos'],
     image: '/Images/TechExplore/final1.jpg',
     gallery: [
       '/Images/TechExplore/final1.jpg',
@@ -103,10 +160,21 @@ const EVENTS = [
   {
     id: 6,
     title: 'Trinity',
+    subtitle: 'Design, Develop & Deploy — Three-Phase Product Challenge',
     date: '2023',
     location: 'JSPM RSCOE, Pune',
+    format: '3-Stage Build & Pitch Hackathon',
+    organizer: 'ACM RSCOE Student Chapter',
     description:
       'Trinity is a unique three-pronged event fusing design, development, and deployment into one competition. Teams were challenged to conceive, build, and pitch a working product within a limited timeframe — simulating real startup dynamics.',
+    detailedSummary:
+      'Unlike single-track coding contests, Trinity evaluated teams across the entire product lifecycle: UI/UX ideation, full-stack engineering execution, and final live product pitching.',
+    highlights: [
+      'End-to-end product lifecycle challenge covering design, development, and pitch',
+      'Cross-functional teamwork simulating fast-paced startup product sprints',
+      'Live demos and presentations evaluated on usability, implementation, and impact',
+    ],
+    topics: ['Hackathon', 'Product Design', 'Full-Stack', 'Pitching'],
     image: '/Images/Trinity/Trinity1.jpg',
     gallery: [
       '/Images/Trinity/Trinity1.jpg',
@@ -121,10 +189,21 @@ const EVENTS = [
   {
     id: 7,
     title: 'FY Induction',
+    subtitle: 'Welcoming First-Year Students Into the ACM RSCOE Community',
     date: '2024',
     location: 'JSPM RSCOE Auditorium',
+    format: 'Orientation & Chapter Showcase',
+    organizer: 'ACM RSCOE Student Chapter',
     description:
       'The First Year Induction is ACM RSCOE\'s welcoming ceremony for incoming students, offering them a glimpse into the chapter\'s vision, events, and opportunities. An energetic kickoff to the academic journey with interactive sessions and live demos.',
+    detailedSummary:
+      'Held in the RSCOE Auditorium, the induction introduced first-year students to ACM\'s global computing community, chapter teams, past flagship events, and pathways to grow through hackathons, workshops, and leadership.',
+    highlights: [
+      'Introduction to ACM RSCOE\'s mission, domains, and annual event calendar',
+      'Interactive Q&A and live showcases by chapter leads and senior members',
+      'Guidance for first-year students on getting started with tech and community projects',
+    ],
+    topics: ['Orientation', 'Community', 'Student Chapter', 'Mentorship'],
     image: '/Images/FYinduction/induc.jpeg',
     gallery: [
       '/Images/FYinduction/induc.jpeg',
@@ -138,10 +217,21 @@ const EVENTS = [
   {
     id: 8,
     title: 'Figma Workshop',
+    subtitle: 'Practical UI/UX Design, Wireframing & Prototyping Session',
     date: '2024',
     location: 'MBA seminar, RSCOE',
+    format: 'Interactive Design Workshop',
+    organizer: 'ACM RSCOE Student Chapter',
     description:
       'A beginner-to-intermediate Figma design workshop covering UI/UX fundamentals, wireframing, prototyping, and component-based design systems. Students walked away with portfolio-ready mockups and a strong foundation in modern design tools.',
+    detailedSummary:
+      'Participants explored user-centric interface design from blank canvas to interactive prototype — learning auto-layout, reusable components, color hierarchy, and collaborative design workflows in Figma.',
+    highlights: [
+      'Guided walkthrough of Figma frames, auto-layout, and reusable component systems',
+      'Hands-on wireframing and clickable interactive prototyping exercises',
+      'Practical UI/UX principles to craft clean, portfolio-ready product interfaces',
+    ],
+    topics: ['UI/UX', 'Figma', 'Prototyping', 'Design Systems'],
     image: '/Images/figmaworkshop/figma.png',
     gallery: [
       '/Images/figmaworkshop/figma.png',
@@ -155,10 +245,21 @@ const EVENTS = [
   {
     id: 9,
     title: 'Freshman Session',
+    subtitle: 'Mentorship, Networking & Icebreakers for New Chapter Members',
     date: '2024',
     location: 'JSPM RSCOE, Pune',
+    format: 'Orientation & Networking Session',
+    organizer: 'ACM RSCOE Student Chapter',
     description:
       'An orientation and networking session designed for first-year members, connecting them with seniors, committee leads, and domain experts. The event featured mentorship panels, fun icebreakers, and a behind-the-scenes look at ACM chapter operations.',
+    detailedSummary:
+      'Designed as a friendly bridge between newcomers and senior chapter leaders, the Freshman Session blended candid mentorship conversations, team-building icebreakers, and insights into how ACM teams collaborate.',
+    highlights: [
+      'Direct interaction with committee leads and experienced senior mentors',
+      'Engaging icebreakers and group activities fostering campus friendships',
+      'Behind-the-scenes look at technical, design, content, and event operations',
+    ],
+    topics: ['Networking', 'Mentorship', 'Freshers', 'Team Bonding'],
     image: '/Images/freshmansession/freshmansession.jpg',
     gallery: [
       '/Images/freshmansession/freshmansession.jpg',
@@ -177,10 +278,21 @@ const EVENTS = [
   {
     id: 10,
     title: "Children's Day",
+    subtitle: 'Community Outreach, Creative Learning & Social Celebration',
     date: 'November 2024',
     location: 'JSPM RSCOE, Pune',
+    format: 'Social Outreach & Cultural Event',
+    organizer: 'ACM RSCOE Student Chapter',
     description:
       "ACM RSCOE celebrated Children's Day with a special event combining fun, learning, and social outreach. Activities included coding demos for underprivileged kids, creative workshops, and a campus cultural program organized by the chapter.",
+    detailedSummary:
+      "Reflecting ACM RSCOE's commitment to giving back to society, the Children's Day initiative sparked curiosity through playful tech demos, interactive creative sessions, and joyful moments shared with young learners.",
+    highlights: [
+      'Interactive technology and coding demonstrations tailored for young students',
+      'Creative hands-on activities, games, and cultural engagement organized by volunteers',
+      'Meaningful social outreach uniting chapter members around community impact',
+    ],
+    topics: ['Social Outreach', 'Community', 'Education', 'Celebration'],
     image: '/Images/CD/Childrensday.jpg',
     gallery: [
       '/Images/CD/Childrensday.jpg',
@@ -199,10 +311,21 @@ const EVENTS = [
   {
     id: 11,
     title: 'Ganapati Celebration',
+    subtitle: 'Festive Tradition, Teamwork & Campus Cultural Spirit',
     date: '2023',
     location: 'JSPM RSCOE, Pune',
+    format: 'Cultural Celebration',
+    organizer: 'ACM RSCOE Student Chapter',
     description:
       'ACM RSCOE marked the Ganapati festival with a vibrant cultural celebration on campus, bringing the team together for decoration, rituals, and a community spirit event that strengthened bonds across the chapter.',
+    detailedSummary:
+      'Members came together outside classrooms and labs to celebrate Ganeshotsav as one family — collaborating on festive decor, traditional rituals, and shared moments of joy on campus.',
+    highlights: [
+      'Collaborative campus decoration and festive preparation by chapter members',
+      'Traditional rituals celebrating culture, unity, and positive energy',
+      'Memorable bonding moments strengthening camaraderie across all teams',
+    ],
+    topics: ['Culture', 'Festival', 'Campus Life', 'Community'],
     image: '/Images/Ganapati/Ganapati.jpg',
     gallery: [
       '/Images/Ganapati/Ganapati.jpg',
@@ -214,14 +337,31 @@ const EVENTS = [
   {
     id: 12,
     title: 'Meet and Greet',
+    subtitle: 'Connecting Members, Alumni & Chapter Leadership',
     date: '2025',
     location: 'JSPM RSCOE, Pune',
-    description: 'ACM RSCOE organized a special Meet and Greet session for its members. The event served as a platform for students to connect with chapter leads, share ideas, and get acquainted with the upcoming activities and initiatives planned for the year.',
+    format: 'Community & Alumni Meetup',
+    organizer: 'ACM RSCOE Student Chapter',
+    description:
+      'ACM RSCOE organized a special Meet and Greet session for its members. The event served as a platform for students to connect with chapter leads, share ideas, and get acquainted with the upcoming activities and initiatives planned for the year.',
+    detailedSummary:
+      'Bringing together current members, core leaders, and alumni in an open interactive setting, Meet and Greet encouraged candid conversations around career growth, chapter initiatives, and upcoming collaborations.',
+    highlights: [
+      'Open networking between members, chapter leadership, and visiting alumni',
+      'Idea-sharing discussions shaping upcoming workshops, events, and initiatives',
+      'Warm community gathering capturing shared memories and team spirit',
+    ],
+    topics: ['Meetup', 'Alumni', 'Networking', 'Chapter Vision'],
     image: '/Images/aluminimeet/a1.jpeg',
     gallery: [
       '/Images/aluminimeet/a1.jpeg',
       '/Images/aluminimeet/a2.jpeg',
-      '/Images/ealuminimeet/a3.jpeg',
+      '/Images/aluminimeet/a3.jpeg',
+      '/Images/aluminimeet/a4.jpeg',
+      '/Images/aluminimeet/WhatsApp Image 2026-07-05 at 4.37.15 PM.jpeg',
+      '/Images/aluminimeet/WhatsApp Image 2026-07-05 at 4.37.15 PM (1).jpeg',
+      '/Images/aluminimeet/WhatsApp Image 2026-07-05 at 4.37.16 PM (1).jpeg',
+      '/Images/aluminimeet/WhatsApp Image 2026-07-05 at 4.37.17 PM (1).jpeg',
     ],
     link: '#',
     tag: 'Seminar',
@@ -229,10 +369,21 @@ const EVENTS = [
   {
     id: 13,
     title: 'Logica 5.O',
+    subtitle: 'Fifth Edition of ACM RSCOE\'s Signature Logic & Coding Contest',
     date: '2026',
     location: 'JSPM RSCOE, Pune',
-    description: 'Logica 5.0 is ACM RSCOE\'s flagship logic and problem-solving competition, challenging participants with intricate puzzles, algorithmic thinking rounds, and real-world coding scenarios. A high-energy event that tests both creativity and technical depth.',
-
+    format: 'Flagship Competitive Event',
+    organizer: 'ACM RSCOE Student Chapter',
+    description:
+      'Logica 5.0 is ACM RSCOE\'s flagship logic and problem-solving competition, challenging participants with intricate puzzles, algorithmic thinking rounds, and real-world coding scenarios. A high-energy event that tests both creativity and technical depth.',
+    detailedSummary:
+      'Continuing the legacy of the Logica series, Logica 5.O raised the bar with sharper analytical puzzles, fast-paced problem-solving rounds, and intense competition among RSCOE\'s brightest technical minds.',
+    highlights: [
+      'Multi-stage logic and coding rounds crafted to test clarity and speed',
+      'Real-world algorithmic challenges pushing analytical problem-solving',
+      'High-energy campus participation celebrating competitive excellence',
+    ],
+    topics: ['Logica', 'Competitive Coding', 'Puzzles', 'Problem Solving'],
     image: '/Images/logica3/l1.jpeg',
     gallery: [
       '/Images/logica3/l1.jpeg',
@@ -245,31 +396,91 @@ const EVENTS = [
   {
     id: 14,
     title: 'Vibe Check Arena',
-    date: '2025',
+    subtitle: 'A Multiverse of Fun, Chaos & Mind Games • Under INNOVISION 2K26',
+    date: '3rd February 2026',
     location: 'JSPM RSCOE, Pune',
-    description: 'Vibe Check Arena is ACM RSCOE\'s flagship logic and problem-solving competition, challenging participants with intricate puzzles, algorithmic thinking rounds, and real-world coding scenarios. A high-energy event that tests both creativity and technical depth.',
-
+    format: 'Team Event • Open to All Branches & Years',
+    organizer: 'ACM RSCOE Student Chapter',
+    prizePool: '₹5000',
+    registrationFee: '₹99 per team',
+    rewards: 'Certificate + Trophy for Winners',
+    tagline: 'One Arena, Many Vibes.',
+    description:
+      'Reality is glitching and vibes are taking control! Step into Vibe Check Arena under INNOVISION 2K26, where thinking differently is the only way to survive across three thrilling rounds of wit, mystery games, and a treasure hunt.',
+    detailedSummary:
+      'Organized by ACM RSCOE Student Chapter, Vibe Check Arena brings together teams from all branches and years for a high-energy, reel-worthy competition blending quick creativity, unexpected mystery challenges, and clue-decoding action.',
+    rounds: [
+      {
+        name: 'Round 1: Brain.exe Has Stopped',
+        mode: 'Wrong Answers Only',
+        detail:
+          'In this universe, correct answers will get you eliminated. Creativity, confidence, and chaos decide your fate.',
+      },
+      {
+        name: 'Round 2: Game Zone',
+        mode: 'Mystery Games',
+        detail:
+          'The games are hidden, the rules are unexpected, and the fun is unlimited. What’s coming next? You’ll find out only inside the arena.',
+      },
+      {
+        name: 'Round 3: Escape Round',
+        mode: 'Treasure Hunt',
+        detail:
+          'Decode clues, race against time, and escape the arena to win.',
+      },
+    ],
+    highlights: [
+      'Prize Pool of ₹5000 plus Certificates & Trophy for Winners',
+      'Team Event open to all branches & years (Registration Fee: ₹99 per team)',
+      'Three escalating rounds: Wrong Answers Only, Mystery Games & Treasure Hunt',
+      'Reel-worthy moments guaranteed — One Arena, Many Vibes',
+    ],
+    topics: ['INNOVISION 2K26', 'Mind Games', 'Mystery Games', 'Treasure Hunt', 'Team Event'],
     image: '/Images/vibecheckarena/v1.jpeg',
     gallery: [
       '/Images/vibecheckarena/v1.jpeg',
-      '/Images/vibecheckarena/v1.jpeg',
-      '/Images/vibecheckarena/v1.jpeg',
+      '/Images/vibecheckarena/v2.jpeg',
+      '/Images/vibecheckarena/v3.jpeg',
+      '/Images/vibecheckarena/v4.jpeg',
+      '/Images/vibecheckarena/WhatsApp Image 2026-07-05 at 4.31.08 PM (1).jpeg',
+      '/Images/vibecheckarena/WhatsApp Image 2026-07-05 at 4.31.09 PM.jpeg',
+      '/Images/vibecheckarena/WhatsApp Image 2026-07-05 at 4.31.09 PM (1).jpeg',
+      '/Images/vibecheckarena/WhatsApp Image 2026-07-05 at 4.31.10 PM.jpeg',
+      '/Images/vibecheckarena/WhatsApp Image 2026-07-05 at 4.31.10 PM (1).jpeg',
+      '/Images/vibecheckarena/WhatsApp Image 2026-07-05 at 4.31.10 PM (3).jpeg',
+      '/Images/vibecheckarena/WhatsApp Image 2026-07-05 at 4.31.11 PM.jpeg',
+      '/Images/vibecheckarena/WhatsApp Image 2026-07-05 at 4.31.11 PM (1).jpeg',
+      '/Images/vibecheckarena/WhatsApp Image 2026-07-05 at 4.31.11 PM (3).jpeg',
     ],
-    link: '#',
-    tag: 'Event',
+    link: 'https://vibecheckbyacm.vercel.app/',
+    tag: 'INNOVISION 2K26',
   },
   {
     id: 15,
     title: 'Expert Session',
+    subtitle: 'Industry Insights, Career Guidance & Emerging Tech Perspectives',
     date: '2025',
     location: 'JSPM RSCOE, Pune',
-    description: 'An insightful session featuring industry leaders and subject matter experts sharing their knowledge, experiences, and perspectives on emerging trends in technology. A valuable opportunity for students to gain industry insights and expand their professional network.',
-
+    format: 'Expert Talk & Interactive Q&A',
+    organizer: 'ACM RSCOE Student Chapter',
+    description:
+      'An insightful session featuring industry leaders and subject matter experts sharing their knowledge, experiences, and perspectives on emerging trends in technology. A valuable opportunity for students to gain industry insights and expand their professional network.',
+    detailedSummary:
+      'Bridging classroom learning with real-world industry expectations, the Expert Session offered attendees practical takeaways on modern engineering workflows, skill building, and navigating early tech careers.',
+    highlights: [
+      'Direct insights from experienced industry speakers and domain practitioners',
+      'Interactive Q&A addressing real-world engineering, projects, and career paths',
+      'Actionable guidance on emerging technologies and professional readiness',
+    ],
+    topics: ['Industry Insights', 'Tech Trends', 'Career Guidance', 'Expert Talk'],
     image: '/Images/expertsession/e1.jpeg',
     gallery: [
       '/Images/expertsession/e1.jpeg',
       '/Images/expertsession/e2.jpeg',
       '/Images/expertsession/e3.jpeg',
+      '/Images/expertsession/WhatsApp Image 2026-07-05 at 4.36.41 PM.jpeg',
+      '/Images/expertsession/WhatsApp Image 2026-07-05 at 4.36.41 PM (2).jpeg',
+      '/Images/expertsession/WhatsApp Image 2026-07-05 at 4.36.41 PM (3).jpeg',
     ],
     link: '#',
     tag: 'session',
@@ -350,6 +561,7 @@ function CardImage({ src, alt }) {
 export default function EventsPage() {
   const [active, setActive] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const [detailsOpen, setDetailsOpen] = useState(false);
   const [progress, setProgress] = useState(0);
   const intervalRef = useRef(null);
   const progressRef = useRef(null);
@@ -365,13 +577,13 @@ export default function EventsPage() {
   const prev = useCallback(() => goTo((active - 1 + EVENTS.length) % EVENTS.length), [active, goTo]);
 
   useEffect(() => {
-    if (isPaused) { clearInterval(intervalRef.current); return; }
+    if (isPaused || detailsOpen) { clearInterval(intervalRef.current); return; }
     intervalRef.current = setInterval(next, INTERVAL_MS);
     return () => clearInterval(intervalRef.current);
-  }, [isPaused, next]);
+  }, [isPaused, detailsOpen, next]);
 
   useEffect(() => {
-    if (isPaused) { cancelAnimationFrame(progressRef.current); return; }
+    if (isPaused || detailsOpen) { cancelAnimationFrame(progressRef.current); return; }
     progressStart.current = performance.now();
     const tick = (now) => {
       const pct = Math.min(((now - progressStart.current) / INTERVAL_MS) * 100, 100);
@@ -380,13 +592,14 @@ export default function EventsPage() {
     };
     progressRef.current = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(progressRef.current);
-  }, [active, isPaused]);
+  }, [active, isPaused, detailsOpen]);
 
   useEffect(() => {
+    if (detailsOpen) return;
     const onKey = (e) => { if (e.key === 'ArrowRight') next(); if (e.key === 'ArrowLeft') prev(); };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [next, prev]);
+  }, [next, prev, detailsOpen]);
 
   const event = EVENTS[active];
 
@@ -571,14 +784,15 @@ export default function EventsPage() {
                 transition={{ duration: 0.35, delay: 0.2 }}
                 style={{ marginTop: '32px' }}
               >
-                <a
-                  href={event.link}
+                <button
+                  type="button"
+                  onClick={() => setDetailsOpen(true)}
                   className="membership-btn-premium"
-                  style={{ display: 'block', textAlign: 'center', fontSize: '0.7rem' }}
+                  style={{ display: 'block', width: '100%', textAlign: 'center', fontSize: '0.7rem' }}
                   aria-label={`View details for ${event.title}`}
                 >
                   View Details →
-                </a>
+                </button>
               </motion.div>
             </AnimatePresence>
           </div>
@@ -627,6 +841,16 @@ export default function EventsPage() {
           </div>
         </div>
       </div>
+
+      <EventDetailsModal
+        event={event}
+        eventIndex={active}
+        totalEvents={EVENTS.length}
+        isOpen={detailsOpen}
+        onClose={() => setDetailsOpen(false)}
+        onPrevEvent={prev}
+        onNextEvent={next}
+      />
     </main>
   );
 }

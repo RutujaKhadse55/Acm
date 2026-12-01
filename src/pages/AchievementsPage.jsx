@@ -215,6 +215,48 @@ const ACHIEVEMENTS = [
     borderColor: 'rgba(251,191,36,0.35)', glowColor: 'rgba(251,191,36,0.2)',
     images: ['/Images/vivek1.jpeg', '/Images/vivek2.jpeg',]
   },
+  {
+    id: 7, emoji: '🥇',
+    title: '1st Place — She Solves 3.0',
+    badge: 'Winner', badgeColor: '#fbbf24',
+    date: '2026', college: 'PCCOE, Nigdi, Pune', duration: 'Hackathon',
+    project: 'Team HerRhythm',
+    members: ['Rutuja Khadse', 'Sanika Dange', 'Snehal Kalkote', 'Pooja Aadmane'],
+    description: 'Team HerRhythm secured 1st Place at She Solves 3.0, organized by Pimpri Chinchwad College of Engineering (PCCOE), Nigdi, Pune, winning a cash prize of ₹8,000. Rutuja Khadse, Sanika Dange, Snehal Kalkote, and Pooja Aadmane showcased remarkable innovation, teamwork, and dedication.',
+    tags: ['Hackathon', 'Winner', 'PCCOE', 'Innovation'],
+    highlight: '🏆 1st Place with Cash Prize of ₹8,000',
+    gradient: 'linear-gradient(135deg, rgba(251,191,36,0.12), rgba(245,158,11,0.05))',
+    borderColor: 'rgba(251,191,36,0.3)', glowColor: 'rgba(251,191,36,0.15)',
+    images: ['/Images/herrhythm1.jpeg', '/Images/herrhythm2.jpeg']
+  },
+  {
+    id: 8, emoji: '🥉',
+    title: "3rd Prize — Webscape, MindSpark'26",
+    badge: '3rd Prize', badgeColor: '#fb923c',
+    date: '2026', college: 'COEP Technological University', duration: 'Web Competition',
+    project: 'Webscape Competition',
+    members: ['Balwant Baswade'],
+    description: "ACM Chapter Web Team member Balwant Baswade secured 3rd Prize in the Webscape Competition at MindSpark'26 hosted by COEP Technological University, earning a cash prize of ₹4,000 through creativity, technical skill, and dedication.",
+    tags: ['Web Development', '3rd Prize', "MindSpark'26", 'COEP'],
+    highlight: "💰 Cash Prize of ₹4,000 at COEP MindSpark'26",
+    gradient: 'linear-gradient(135deg, rgba(251,146,60,0.12), rgba(249,115,22,0.05))',
+    borderColor: 'rgba(251,146,60,0.3)', glowColor: 'rgba(251,146,60,0.15)',
+    images: ['/Images/balwant1.jpeg', '/Images/balwant2.jpeg']
+  },
+  {
+    id: 9, emoji: '🥈',
+    title: '2nd Place — GENESIS 2026',
+    badge: '2nd Prize', badgeColor: '#94a3b8',
+    date: '2026', college: "JSPM's RSCOE (State Level)", duration: '3 Rounds',
+    project: 'Team SYNAPSE',
+    members: ['Yash Pakhale', 'Adesh Singh', 'Ayush Shelar', 'Shraddha Khapale'],
+    description: "Representing ACM RSCOE, Team SYNAPSE secured 2nd Place at GENESIS 2026, a state-level hackathon hosted by JSPM's RSCOE featuring intense coding challenges and real-world problem solving across 3 competitive rounds.",
+    tags: ['Hackathon', '2nd Place', 'GENESIS 2026', 'State Level'],
+    highlight: '🚀 State-Level Hackathon Runners-Up Across 3 Rounds',
+    gradient: 'linear-gradient(135deg, rgba(148,163,184,0.12), rgba(56,189,248,0.06))',
+    borderColor: 'rgba(148,163,184,0.3)', glowColor: 'rgba(148,163,184,0.15)',
+    images: ['/Images/synpase.jpeg', '/Images/synpase1.jpeg']
+  },
 ];
 
 /* ─────────────────────────────────────────────
@@ -562,6 +604,7 @@ function AchievementCard({ achievement, index }) {
                       width: '100%',
                       height: '100%',
                       objectFit: 'cover',
+                      objectPosition: '50% 25%',
                       transition: 'transform 0.4s ease',
                     }}
                     className="timeline-card-img"

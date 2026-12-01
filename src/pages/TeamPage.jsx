@@ -20,21 +20,22 @@ const facultyCoordinator = {
 };
 
 const coreTeam = [
-  { name: 'Shreeyash Pawar', role: 'Chair', department: 'Core Team', image: '/Images/chair.jpeg', linkedin: '#', github: '#', email: 'chair@acm.org', portfolio: '#', bio: 'Sets the chapter\u2019s direction and keeps every team rowing in sync.' },
-  { name: 'Disha Sattesa ', role: 'Vice Chair', department: 'Core Team', image: '/Images/vicechair.jpeg', linkedin: '#', github: '#', email: 'vicechair@acm.org', portfolio: '#', bio: 'Right hand to the Chair, owns execution across all department leads.' },
-
-  { name: 'Pranav Kale', role: 'Secretary', department: 'Core Team', image: '/Images/secretary.jpeg', linkedin: '#', github: '#', email: 'secretary@acm.org', portfolio: '#', bio: 'Keeps records, minutes, and communication airtight.' },
-  { name: 'Swayam Deshmukh ', role: 'Treasurer', department: 'Core Team', image: '/Images/treasurer.jpeg', linkedin: '#', github: '#', email: 'treasurer@acm.org', portfolio: '#', bio: 'Manages budgets, sponsorships, and every rupee in between.' },
-  { name: 'Anshita Baduge', role: 'Joint Secretary', department: 'Core Team', image: '/Images/jointsecretary.jpeg', linkedin: '#', github: '#', email: 'jointsec@acm.org', portfolio: '#', bio: 'Supports the Secretary and keeps documentation moving.' },
+  { name: 'Harshal Borase', role: 'President', department: 'Core Committee', image: '/Images/team/harshalborse.jpeg', linkedin: '#', github: '#', email: 'president@acm.org', portfolio: '#', bio: 'Leads the ACM RSCOE chapter vision, strategy, and cross-team execution.' },
+  { name: 'Shikha Singh', role: 'Vice-President', department: 'Core Committee', image: '/Images/team/shikha.jpeg', linkedin: '#', github: '#', email: 'vicepresident@acm.org', portfolio: '#', bio: 'Supports chapter leadership and coordinates operations across all teams.' },
+  { name: 'Vivek Dalimbkar', role: 'Treasurer', department: 'Core Committee', image: '/Images/team/vivek.jpeg', linkedin: '#', github: '#', email: 'treasurer@acm.org', portfolio: '#', bio: 'Manages chapter budgets, financial planning, and event resource allocation.' },
+  { name: 'Prachi Zodage', role: 'Secretary', department: 'Core Committee', image: '/Images/team/prachi.jpeg', linkedin: '#', github: '#', email: 'secretary@acm.org', portfolio: '#', bio: 'Maintains official records, documentation, and chapter communications.' },
 ];
 
 const leadsTeam = [
-  { name: 'Bhim Rathod', role: 'Lead', domain: 'Web Development', image: '/Images/web.jpeg', linkedin: '#', github: '#', email: 'web@acm.org' },
-  { name: 'Samiksha Chavan', role: 'Lead', domain: 'Design', image: '/Images/design.jpeg', linkedin: '#', github: '#', email: 'design@acm.org' },
-  { name: 'Swarupa Bamane', role: 'Lead', domain: 'PR', image: '/Images/pr.jpeg', linkedin: '#', github: '#', email: 'pr@acm.org' },
-  { name: 'Sana Shalju Jose', role: 'Lead', domain: 'Content', image: '/Images/content.jpeg', linkedin: '#', github: '#', email: 'content@acm.org' },
-  { name: 'Pramod Kanthale', role: 'Lead', domain: 'Sponsor', image: '/Images/sponsor.jpeg', linkedin: '#', github: '#', email: 'sponsor@acm.org' },
-  { name: 'Mrunal Jadhav', role: 'Lead', domain: 'Social Media', image: '/Images/social.jpeg', linkedin: '#', github: '#', email: 'social@acm.org' },
+  { name: 'Rutuja Khadse', role: 'Team Head', domain: 'Web Team', image: '/Images/team/rutuja.jpeg', linkedin: '#', github: '#', email: 'web@acm.org' },
+  { name: 'Nimisha Joshi', role: 'Team Head', domain: 'Design Team', image: '/Images/team/nimisha.jpeg', linkedin: '#', github: '#', email: 'design@acm.org' },
+  { name: 'Swarali Narwade', role: 'Team Head', domain: 'PR Team', image: '/Images/team/swarali.jpeg', linkedin: '#', github: '#', email: 'pr@acm.org' },
+  { name: 'Shreyas Magar', role: 'Team Head', domain: 'Event Management', image: '/Images/team/shreyashmagar.jpeg', linkedin: '#', github: '#', email: 'events@acm.org' },
+  { name: 'Tejas Gokhale', role: 'Team Head', domain: 'Video Editing', image: '/Images/team/Tejas_Gokhale .jpg.jpeg', linkedin: '#', github: '#', email: 'video@acm.org' },
+  { name: 'Shivani Suryawanshi', role: 'Team Head', domain: 'AI/ML Team', image: '/Images/team/shivani.jpeg', linkedin: '#', github: '#', email: 'aiml@acm.org' },
+  { name: 'Roshani Patil', role: 'Team Head', domain: 'Android Team', image: '/Images/team/roshini.jpeg', linkedin: '#', github: '#', email: 'android@acm.org' },
+  { name: 'Pratik Shrishrimal', role: 'Team Head', domain: 'Sponsorship Team', image: '/Images/team/pratik.jpg', linkedin: '#', github: '#', email: 'sponsorship@acm.org' },
+  { name: 'Yuvraj Kadam', role: 'Team Head', domain: 'Social Media Team', image: '/Images/team/yuvraj.png', linkedin: '#', github: '#', email: 'social@acm.org' },
 ];
 
 const teamHeroImage = 'Images/events/maingroup.jpeg';
@@ -88,30 +89,52 @@ function SectionTitle({ eyebrow, title, accentWord }) {
 
 function PlaceholderImg({ src, alt, className = '', fallbackBg = true, rounded = false }) {
   const [broken, setBroken] = useState(false);
+
+  useEffect(() => {
+    setBroken(false);
+  }, [src]);
+
   if (!src || broken) {
+    const initials = (alt || 'ACM')
+      .trim()
+      .split(/\s+/)
+      .slice(0, 2)
+      .map((part) => part[0]?.toUpperCase() || '')
+      .join('');
     return (
       <div
         className={className}
         style={{
           width: '100%',
           height: '100%',
-          borderRadius: rounded ? 999 : 16,
-          background: fallbackBg ? 'rgba(56,189,248,0.08)' : 'transparent',
+          borderRadius: rounded ? 999 : 0,
+          background: fallbackBg ? 'radial-gradient(circle at 50% 35%, rgba(56,189,248,0.18), rgba(3,7,18,0.92))' : 'transparent',
           border: '1px solid rgba(56,189,248,0.20)',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          fontFamily: 'Orbitron, sans-serif',
+          fontWeight: 800,
+          fontSize: '2rem',
+          letterSpacing: '0.08em',
+          color: '#38bdf8',
+          textShadow: '0 0 18px rgba(56,189,248,0.45)',
         }}
-        aria-hidden="true"
-      />
+        aria-label={alt}
+      >
+        {initials}
+      </div>
     );
   }
 
   return (
     <img
       className={className}
-      src={src}
+      src={encodeURI(src)}
       alt={alt}
       draggable={false}
       onError={() => setBroken(true)}
-      style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+      style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 20%', display: 'block' }}
     />
   );
 }
@@ -1033,8 +1056,10 @@ export default function TeamPage() {
 
         /* ---------------- PREMIUM GRID (core + leads) ---------------- */
         .premium-grid{margin-top:24px;display:grid;gap:20px;grid-template-columns:repeat(3, minmax(0, 1fr));}
+        .premium-grid--core{grid-template-columns:repeat(4, minmax(0, 1fr));}
+        @media (max-width:1100px){.premium-grid--core{grid-template-columns:repeat(2, minmax(0, 1fr));}}
         @media (max-width:980px){.premium-grid{grid-template-columns:repeat(2, minmax(0, 1fr));}}
-        @media (max-width:600px){.premium-grid{grid-template-columns:1fr;}}
+        @media (max-width:600px){.premium-grid,.premium-grid--core{grid-template-columns:1fr;}}
 
         .premium-card{
           position:relative;border-radius:22px;border:1px solid rgba(56,189,248,0.16);
@@ -1135,14 +1160,14 @@ export default function TeamPage() {
 
       <div style={{ padding: '36px 0 10px' }}>
         <div className="container-1300">
-          <SectionTitle eyebrow="CORE TEAM" title="CORE" accentWord="TEAM" />
+          <SectionTitle eyebrow="CORE COMMITTEE" title="CORE" accentWord="COMMITTEE" />
           <PremiumGrid people={coreTeam} variant="core" />
         </div>
       </div>
 
       <div style={{ padding: '54px 0 10px' }}>
         <div className="container-1300">
-          <SectionTitle eyebrow="LEADS TEAM" title="LEADS" accentWord="TEAM" />
+          <SectionTitle eyebrow="TEAM HEADS" title="TEAM" accentWord="HEADS" />
           <PremiumGrid people={leadsTeam} variant="leads" />
         </div>
       </div>
