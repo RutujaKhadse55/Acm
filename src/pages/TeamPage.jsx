@@ -1,14 +1,21 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 
 import { useInView } from '../hooks/useInView';
 import { useScrollProgress } from '../hooks/useScrollProgress';
 import { useTilt } from '../hooks/useTilt';
 
-
 /* ============================================================
    DATA — adding a new member only requires editing these arrays
    ============================================================ */
+
+const hodCoordinator = {
+  name: 'Dr. Seemah Kedar',
+  role: 'Head of Department (HOD)',
+  department: 'Department of Computer Engineering',
+  image: '/Images/team/seemah.jpeg',
+  linkedin: '#',
+  bio: 'Leading the Department of Computer Engineering with vision and dedication — fostering innovation, research, and student excellence.',
+};
 
 const facultyCoordinator = {
   name: 'Prof. Ashwini Bhosale',
@@ -20,61 +27,29 @@ const facultyCoordinator = {
 };
 
 const coreTeam = [
-  { name: 'Harshal Borase', role: 'President', department: 'Core Committee', image: '/Images/team/harshalborse.jpeg', linkedin: '#', github: '#', email: 'president@acm.org', portfolio: '#', bio: 'Leads the ACM RSCOE chapter vision, strategy, and cross-team execution.' },
-  { name: 'Shikha Singh', role: 'Vice-President', department: 'Core Committee', image: '/Images/team/shikha.jpeg', linkedin: '#', github: '#', email: 'vicepresident@acm.org', portfolio: '#', bio: 'Supports chapter leadership and coordinates operations across all teams.' },
-  { name: 'Vivek Dalimbkar', role: 'Treasurer', department: 'Core Committee', image: '/Images/team/vivek.jpeg', linkedin: '#', github: '#', email: 'treasurer@acm.org', portfolio: '#', bio: 'Manages chapter budgets, financial planning, and event resource allocation.' },
-  { name: 'Prachi Zodage', role: 'Secretary', department: 'Core Committee', image: '/Images/team/prachi.jpeg', linkedin: '#', github: '#', email: 'secretary@acm.org', portfolio: '#', bio: 'Maintains official records, documentation, and chapter communications.' },
+  { name: 'Harshal Borase', role: 'President', department: 'Core Committee', image: '/Images/team/harshalborse.jpeg', linkedin: '#', bio: 'Leads the ACM RSCOE chapter vision, strategy, and cross-team execution.' },
+  { name: 'Shikha Singh', role: 'Vice-President', department: 'Core Committee', image: '/Images/team/shikha.jpeg', linkedin: '#', bio: 'Supports chapter leadership and coordinates operations across all teams.' },
+  { name: 'Vivek Dalimbkar', role: 'Treasurer', department: 'Core Committee', image: '/Images/team/vivek.jpeg', linkedin: '#', bio: 'Manages chapter budgets, financial planning, and event resource allocation.' },
+  { name: 'Prachi Zodage', role: 'Secretary', department: 'Core Committee', image: '/Images/team/prachi.jpeg', linkedin: '#', bio: 'Maintains official records, documentation, and chapter communications.' },
 ];
 
 const leadsTeam = [
-  { name: 'Rutuja Khadse', role: 'Team Head', domain: 'Web Team', image: '/Images/team/rutuja.jpeg', linkedin: '#', github: '#', email: 'web@acm.org' },
-  { name: 'Nimisha Joshi', role: 'Team Head', domain: 'Design Team', image: '/Images/team/nimisha.jpeg', linkedin: '#', github: '#', email: 'design@acm.org' },
-  { name: 'Swarali Narwade', role: 'Team Head', domain: 'PR Team', image: '/Images/team/swarali.jpeg', linkedin: '#', github: '#', email: 'pr@acm.org' },
-  { name: 'Shreyas Magar', role: 'Team Head', domain: 'Event Management', image: '/Images/team/shreyashmagar.jpeg', linkedin: '#', github: '#', email: 'events@acm.org' },
-  { name: 'Tejas Gokhale', role: 'Team Head', domain: 'Video Editing', image: '/Images/team/Tejas_Gokhale .jpg.jpeg', linkedin: '#', github: '#', email: 'video@acm.org' },
-  { name: 'Shivani Suryawanshi', role: 'Team Head', domain: 'AI/ML Team', image: '/Images/team/shivani.jpeg', linkedin: '#', github: '#', email: 'aiml@acm.org' },
-  { name: 'Roshani Patil', role: 'Team Head', domain: 'Android Team', image: '/Images/team/roshini.jpeg', linkedin: '#', github: '#', email: 'android@acm.org' },
-  { name: 'Pratik Shrishrimal', role: 'Team Head', domain: 'Sponsorship Team', image: '/Images/team/pratik.jpg', linkedin: '#', github: '#', email: 'sponsorship@acm.org' },
-  { name: 'Yuvraj Kadam', role: 'Team Head', domain: 'Social Media Team', image: '/Images/team/yuvraj.png', linkedin: '#', github: '#', email: 'social@acm.org' },
+  { name: 'Rutuja Khadse', role: 'Team Head', domain: 'Web Team', image: '/Images/team/rutuja.jpeg', linkedin: '#' },
+  { name: 'Nimisha Joshi', role: 'Team Head', domain: 'Design Team', image: '/Images/team/nimisha.jpeg', linkedin: '#' },
+  { name: 'Swarali Narwade', role: 'Team Head', domain: 'PR Team', image: '/Images/team/swarali.jpeg', linkedin: '#' },
+  { name: 'Shreyas Magar', role: 'Team Head', domain: 'Event Management', image: '/Images/team/shreyashmagar.jpeg', linkedin: '#' },
+  { name: 'Tejas Gokhale', role: 'Team Head', domain: 'Video Editing', image: '/Images/team/Tejas_Gokhale .jpg.jpeg', linkedin: '#' },
+  { name: 'Shivani Suryawanshi', role: 'Team Head', domain: 'AI/ML Team', image: '/Images/team/shivani.jpeg', linkedin: '#' },
+  { name: 'Roshani Patil', role: 'Team Head', domain: 'Android Team', image: '/Images/team/roshini.jpeg', linkedin: '#' },
+  { name: 'Pratik Shrishrimal', role: 'Team Head', domain: 'Sponsorship Team', image: '/Images/team/pratik.jpg', linkedin: '#' },
+  { name: 'Yuvraj Kadam', role: 'Team Head', domain: 'Social Media Team', image: '/Images/team/yuvraj.png', linkedin: '#' },
 ];
 
-const teamHeroImage = 'Images/events/maingroup.jpeg';
-
-const maleMembers = [
-  { name: 'Rohan Sharma', role: 'Web Development Lead', image: '/Images/web.jpeg', linkedin: '#', github: '#', email: 'web@acm.org', bio: 'Architecting fast, responsive web systems and state-of-the-art interactive platforms.' },
-  { name: 'Aditya Patel', role: 'Video Editing Lead', image: '/Images/video.jpeg', linkedin: '#', github: '#', email: 'video@acm.org', bio: 'Bringing stories to life through high-impact, cinematic edits and motion design.' },
-  { name: 'Ishaan Deshmukh', role: 'Content Lead', image: '/Images/content.jpeg', linkedin: '#', github: '#', email: 'content@acm.org', bio: 'Crafting compelling narratives, newsletters, and engaging documentation.' },
-  { name: 'Kabir Verma', role: 'Treasurer', image: '/Images/treasurer.jpeg', linkedin: '#', github: '#', email: 'treasurer@acm.org', bio: 'Directing resource allocation, budgeting, and sponsorship relations.' },
-  { name: 'Aarav Nair', role: 'Web Developer', image: '/image/webteam/member1.jpg', linkedin: '#', github: '#', email: 'aarav@acm.org', bio: 'Coding pixel-perfect UI elements and solid client-side logic.' },
-  { name: 'Siddharth Rao', role: 'Design Co-Lead', image: '/image/designteam/member1.jpg', linkedin: '#', github: '#', email: 'siddharth@acm.org', bio: 'Creating sleek visual style guides and premium graphic assets.' }
-];
-
-const femaleMembers = [
-  { name: 'Ananya Iyer', role: 'Vice Chair', image: '/image/coreteam/vice-chair.jpg', linkedin: '#', github: '#', email: 'vicechair@acm.org', bio: 'Managing execution workflows and coordinating tech operations across team leads.' },
-  { name: 'Diya Sen', role: 'Secretary', image: '/image/coreteam/secretary.jpg', linkedin: '#', github: '#', email: 'secretary@acm.org', bio: 'Owning organizational records, documentation, and external relations.' },
-  { name: 'Meera Kulkarni', role: 'Design Lead', image: '/image/designteam/lead.jpg', linkedin: '#', github: '#', email: 'design@acm.org', bio: 'Shaping the visual aesthetic and user-centered design directions.' },
-  { name: 'Riya Patil', role: 'Social Media Lead', image: '/image/socialmediateam/lead.jpg', linkedin: '#', github: '#', email: 'social@acm.org', bio: 'Driving viral engagement campaigns and brand outreach.' },
-  { name: 'Kiara Joshi', role: 'Joint Secretary', image: '/image/coreteam/joint-secretary.jpg', linkedin: '#', github: '#', email: 'jointsec@acm.org', bio: 'Driving internal communications, chapter events, and team bonding.' },
-  { name: 'Neha Gupta', role: 'Event Management Lead', image: '/image/eventmanagementteam/lead.jpg', linkedin: '#', github: '#', email: 'events@acm.org', bio: 'Planning and executing hackathons, tech talks, and premium workshops.' }
-];
-
+const teamHeroImage = '/Images/events/maingroup.jpeg';
 
 /* ============================================================
    SHARED PRIMITIVES
    ============================================================ */
-
-function FadeInSection({ children, className = '', delay = 0 }) {
-  const [ref, inView] = useInView({ threshold: 0.12, once: true });
-  return (
-    <section
-      ref={ref}
-      className={`${inView ? 'section-visible' : 'section-hidden'} ${className}`.trim()}
-      style={{ transitionDelay: inView ? `${delay}ms` : '0ms' }}
-    >
-      {children}
-    </section>
-  );
-}
 
 function SectionTitle({ eyebrow, title, accentWord }) {
   return (
@@ -147,28 +122,6 @@ function IconLink({ href, label, kind }) {
         <path d="M6.94 8.5H4V20H6.94V8.5Z" fill="currentColor" />
         <path d="M5.47 4C4.63 4 4 4.7 4 5.52C4 6.34 4.63 7.04 5.47 7.04C6.31 7.04 6.94 6.34 6.94 5.52C6.94 4.7 6.31 4 5.47 4Z" fill="currentColor" />
         <path d="M20 20H17.06V14.35C17.06 13.03 16.78 12.19 15.48 12.19C14.36 12.19 13.98 12.95 13.98 14.2V20H11.04V8.5H13.87V9.99H13.91C14.29 9.27 15.24 8.32 16.64 8.32C19.04 8.32 20 9.86 20 12.52V20Z" fill="currentColor" />
-      </svg>
-    ),
-    github: (
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <path
-          fillRule="evenodd"
-          clipRule="evenodd"
-          d="M12 2C6.477 2 2 6.486 2 12.02c0 4.425 2.865 8.18 6.839 9.504.5.094.683-.219.683-.485 0-.24-.009-.876-.014-1.72-2.782.607-3.369-1.345-3.369-1.345-.455-1.158-1.11-1.467-1.11-1.467-.908-.623.069-.61.069-.61 1.004.07 1.532 1.034 1.532 1.034.892 1.532 2.341 1.09 2.91.834.091-.649.35-1.09.636-1.341-2.221-.254-4.555-1.115-4.555-4.962 0-1.096.39-1.993 1.029-2.696-.103-.254-.446-1.276.098-2.659 0 0 .84-.27 2.75 1.029A9.534 9.534 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.299 2.747-1.029 2.747-1.029.546 1.383.203 2.405.1 2.659.64.703 1.028 1.6 1.028 2.696 0 3.857-2.337 4.705-4.566 4.953.359.31.679.92.679 1.855 0 1.338-.012 2.418-.012 2.747 0 .268.18.583.688.484A10.02 10.02 0 0 0 22 12.02C22 6.486 17.523 2 12 2Z"
-          fill="currentColor"
-        />
-      </svg>
-    ),
-    email: (
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <path d="M4 6h16v12H4V6Z" stroke="currentColor" strokeWidth="1.6" />
-        <path d="m4.5 6.5 7.5 6 7.5-6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    ),
-    portfolio: (
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.6" />
-        <path d="M3 12h18M12 3c2.4 2.6 3.6 5.6 3.6 9s-1.2 6.4-3.6 9c-2.4-2.6-3.6-5.6-3.6-9s1.2-6.4 3.6-9Z" stroke="currentColor" strokeWidth="1.4" />
       </svg>
     ),
   };
@@ -246,9 +199,9 @@ function TeamHero() {
 
   useEffect(() => {
     if (inView) {
-      const t1 = setTimeout(() => setUnfolded(true), 200);      // open sliding panels
-      const t2 = setTimeout(() => setFocusZoom(true), 2400);    // zoom + camera focus
-      const t3 = setTimeout(() => setShowSweep(true), 2900);    // soft light sweep
+      const t1 = setTimeout(() => setUnfolded(true), 200);
+      const t2 = setTimeout(() => setFocusZoom(true), 2400);
+      const t3 = setTimeout(() => setShowSweep(true), 2900);
       return () => {
         clearTimeout(t1);
         clearTimeout(t2);
@@ -277,7 +230,7 @@ function TeamHero() {
   const radiusVal = progress * 24;
 
   return (
-    <div ref={scrollRef} className="team-hero-wrap" style={{ height: '', position: 'relative' }}>
+    <div ref={scrollRef} className="team-hero-wrap" style={{ position: 'relative' }}>
       <div
         ref={ref}
         className="team-hero-sticky"
@@ -395,182 +348,11 @@ function TeamHero() {
           <div className={`hero-morph__panel ${unfolded ? 'hero-morph__panel--in' : ''}`} style={{ transitionDelay: '2.0s' }}>
             <div className="hero-morph__panel-inner" style={{ background: 'rgba(255,255,255,0.03)', borderColor: 'rgba(56, 189, 248, 0.18)' }}>
               <div className="hero-morph__title">OUR TEAM</div>
-
             </div>
           </div>
         </div>
-
-        <div className={`hero-morph__hint ${unfolded ? 'hero-morph__hint--in' : ''}`} style={{ opacity: unfolded ? 1 - progress * 1.4 : 0 }}>
-
-        </div>
       </div>
     </div>
-  );
-}
-
-/* ============================================================
-   TEAM DETAIL MODAL (full-screen dive-in view)
-   ============================================================ */
-
-function TeamDetailModal({ team, onClose }) {
-  const membersList = team === 'male' ? maleMembers : femaleMembers;
-  const teamTitle = team === 'male' ? 'ACM BOYS' : 'ACM GIRLS';
-  const teamBanner = team === 'male' ? '/Images/boylead.jpeg' : '/Images/girllead.jpeg';
-
-  return (
-    <motion.div
-      className="team-modal-overlay"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.5 }}
-      style={{
-        position: 'fixed',
-        inset: 0,
-        zIndex: 9999,
-        background: 'rgba(3, 7, 18, 0.98)',
-        backdropFilter: 'blur(16px)',
-        WebkitBackdropFilter: 'blur(16px)',
-        overflowY: 'auto',
-        padding: '60px 20px',
-      }}
-    >
-      <div className="container-1300" style={{ position: 'relative' }}>
-        <button
-          onClick={onClose}
-          aria-label="Close details"
-          style={{
-            position: 'absolute',
-            top: '-20px',
-            right: '10px',
-            background: 'rgba(255, 255, 255, 0.05)',
-            border: '1px solid rgba(56, 189, 248, 0.3)',
-            color: '#38bdf8',
-            borderRadius: '999px',
-            width: '44px',
-            height: '44px',
-            cursor: 'pointer',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            fontSize: '22px',
-            boxShadow: '0 0 15px rgba(56, 189, 248, 0.2)',
-            zIndex: 10002,
-            transition: 'all 0.2s ease',
-          }}
-          onMouseEnter={(e) => {
-            e.currentTarget.style.background = 'rgba(56, 189, 248, 0.15)';
-            e.currentTarget.style.transform = 'scale(1.08)';
-          }}
-          onMouseLeave={(e) => {
-            e.currentTarget.style.background = 'rgba(255, 255, 255, 0.05)';
-            e.currentTarget.style.transform = 'scale(1.0)';
-          }}
-        >
-          ✕
-        </button>
-
-        <div style={{ overflow: 'hidden', borderRadius: '24px', position: 'relative', width: '100%', height: '360px', border: '1px solid rgba(56, 189, 248, 0.25)', boxShadow: '0 0 35px rgba(56, 189, 248, 0.15)' }}>
-          <motion.img
-            src={teamBanner}
-            alt={teamTitle}
-            initial={{ scale: 1.3, filter: 'blur(8px)' }}
-            animate={{ scale: 1.0, filter: 'blur(0px)' }}
-            transition={{ duration: 0.8, cubicBezier: [0.25, 1, 0.5, 1] }}
-            style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-          />
-          <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(3, 7, 18, 0.9) 0%, rgba(3, 7, 18, 0.2) 60%, transparent 100%)' }} />
-
-          <div style={{ position: 'absolute', bottom: '30px', left: '30px' }}>
-            <motion.div
-              initial={{ y: 20, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ delay: 0.3, duration: 0.6 }}
-            >
-              <h1 style={{ fontFamily: 'Orbitron, sans-serif', fontWeight: 900, color: '#fff', fontSize: '2.5rem', letterSpacing: '0.08em', textShadow: '0 0 20px rgba(56, 189, 248, 0.6)' }}>
-                {teamTitle}
-              </h1>
-              <p style={{ color: 'rgba(56, 189, 248, 0.9)', fontWeight: 600, marginTop: '8px', letterSpacing: '0.04em' }}>
-                ACM STUDENT CHAPTER
-              </p>
-            </motion.div>
-          </div>
-        </div>
-
-        <motion.div
-          className="modal-members-grid"
-          initial="hidden"
-          animate="show"
-          variants={{
-            hidden: { opacity: 0 },
-            show: {
-              opacity: 1,
-              transition: {
-                staggerChildren: 0.08,
-              },
-            },
-          }}
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))',
-            gap: '24px',
-            marginTop: '50px',
-          }}
-        >
-          {membersList.map((person, idx) => (
-            <motion.article
-              key={person.name}
-              variants={{
-                hidden: { y: 30, opacity: 0 },
-                show: { y: 0, opacity: 1, transition: { type: 'spring', stiffness: 120, damping: 15 } }
-              }}
-              style={{
-                borderRadius: '22px',
-                border: '1px solid rgba(56, 189, 248, 0.18)',
-                background: 'rgba(255, 255, 255, 0.02)',
-                backdropFilter: 'blur(12px)',
-                WebkitBackdropFilter: 'blur(12px)',
-                overflow: 'hidden',
-                boxShadow: '0 0 25px rgba(56, 189, 248, 0.05)',
-                transition: 'all 0.3s ease',
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.transform = 'translateY(-8px) scale(1.03)';
-                e.currentTarget.style.borderColor = 'rgba(56, 189, 248, 0.5)';
-                e.currentTarget.style.boxShadow = '0 0 35px rgba(56, 189, 248, 0.25)';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.transform = 'translateY(0) scale(1.0)';
-                e.currentTarget.style.borderColor = 'rgba(56, 189, 248, 0.18)';
-                e.currentTarget.style.boxShadow = '0 0 25px rgba(56, 189, 248, 0.05)';
-              }}
-            >
-              <div style={{ width: '100%', aspectRatio: '4/3', overflow: 'hidden', background: 'rgba(56, 189, 248, 0.05)' }}>
-                <PlaceholderImg src={person.image} alt={person.name} />
-              </div>
-              <div style={{ padding: '20px' }}>
-                <div style={{ fontFamily: 'Orbitron, sans-serif', fontWeight: 900, color: '#fff', fontSize: '1.1rem', letterSpacing: '0.04em' }}>
-                  {person.name}
-                </div>
-                <div style={{ color: '#38bdf8', fontWeight: 700, fontSize: '0.9rem', marginTop: '6px' }}>
-                  {person.role}
-                </div>
-                <p style={{ color: 'rgba(255, 255, 255, 0.65)', fontSize: '0.85rem', lineHeight: '1.5', marginTop: '12px' }}>
-                  {person.bio}
-                </p>
-                <div style={{ marginTop: '16px', display: 'flex', gap: '8px' }}>
-                  <IconLink href={person.linkedin} label="LinkedIn" kind="linkedin" />
-                  <IconLink href={person.github} label="GitHub" kind="github" />
-                  <IconLink href={person.email ? `mailto:${person.email}` : null} label="Email" kind="email" />
-                </div>
-              </div>
-            </motion.article>
-          ))}
-        </motion.div>
-      </div>
-
-      <ParticleField count={10} />
-    </motion.div>
   );
 }
 
@@ -662,7 +444,6 @@ function PremiumCard({ person, index, variant }) {
 
         <div className="premium-card__social">
           <IconLink href={person.linkedin} label="LinkedIn" kind="linkedin" />
-
         </div>
       </div>
     </article>
@@ -680,199 +461,10 @@ function PremiumGrid({ people, variant }) {
 }
 
 /* ============================================================
-   DEPARTMENTS (extended membership, kept below leads team)
-   ============================================================ */
-
-function MemberCard({ name, role, photo, linkedinHref }) {
-  return (
-    <article className="member-card" aria-label={`${name} ${role}`} role="group">
-      <div className="member-card__avatar" aria-hidden="true">
-        <PlaceholderImg src={photo} alt={name} rounded className="member-card__img" />
-      </div>
-      <div className="member-card__name">{name}</div>
-      <div className="member-card__role">{role}</div>
-      <div className="member-card__social">
-        <IconLink href={linkedinHref} label="LinkedIn" kind="linkedin" />
-      </div>
-    </article>
-  );
-}
-
-function HeadCard({ genderLabel, name, photo, linkedinHref }) {
-  return (
-    <article className="head-card" aria-label={`${genderLabel} ${name}`} role="group">
-      <div className="head-card__photo" aria-hidden="true">
-        <PlaceholderImg src={photo} alt={name} rounded className="head-card__img" />
-      </div>
-      <div className="head-card__meta">
-        <div className="head-card__label">{genderLabel}</div>
-        <div className="head-card__name">{name}</div>
-        <div className="head-card__title">Team Lead</div>
-        <div className="head-card__social">
-          <IconLink href={linkedinHref} label="LinkedIn" kind="linkedin" />
-        </div>
-      </div>
-    </article>
-  );
-}
-
-function MembersGrid({ members }) {
-  return (
-    <div className="members-grid" role="list" aria-label="Team members">
-      {members.map((m, idx) => (
-        <div key={`${m.name}-${idx}`} role="listitem" className="members-grid__item">
-          <MemberCard {...m} />
-        </div>
-      ))}
-    </div>
-  );
-}
-
-function MembersCarousel({ members }) {
-  const [page, setPage] = useState(0);
-  const [cardsPerPage, setCardsPerPage] = useState(4);
-  const viewportRef = useRef(null);
-
-  useEffect(() => {
-    const compute = () => {
-      const w = window.innerWidth;
-      if (w <= 640) setCardsPerPage(1);
-      else if (w <= 860) setCardsPerPage(2);
-      else if (w <= 1024) setCardsPerPage(3);
-      else setCardsPerPage(4);
-    };
-    compute();
-    window.addEventListener('resize', compute);
-    return () => window.removeEventListener('resize', compute);
-  }, []);
-
-  const totalPages = Math.max(1, Math.ceil(members.length / cardsPerPage));
-
-  useEffect(() => {
-    setPage((p) => Math.max(0, Math.min(totalPages - 1, p)));
-  }, [totalPages]);
-
-  const go = (p) => setPage(Math.max(0, Math.min(totalPages - 1, p)));
-  const pageMembers = (p) => members.slice(p * cardsPerPage, p * cardsPerPage + cardsPerPage);
-  const trackStyle = useMemo(() => ({ transform: `translateX(-${page * 100}%)` }), [page]);
-
-  useEffect(() => {
-    const el = viewportRef.current;
-    if (!el) return;
-    let startX = 0;
-    let dx = 0;
-    const onTouchStart = (e) => { startX = e.touches[0].clientX; dx = 0; };
-    const onTouchMove = (e) => { dx = e.touches[0].clientX - startX; };
-    const onTouchEnd = () => {
-      if (dx < -50) go(page + 1);
-      if (dx > 50) go(page - 1);
-    };
-    el.addEventListener('touchstart', onTouchStart, { passive: true });
-    el.addEventListener('touchmove', onTouchMove, { passive: true });
-    el.addEventListener('touchend', onTouchEnd);
-    return () => {
-      el.removeEventListener('touchstart', onTouchStart);
-      el.removeEventListener('touchmove', onTouchMove);
-      el.removeEventListener('touchend', onTouchEnd);
-    };
-  }, [page]);
-
-  const canPrev = page > 0;
-  const canNext = page < totalPages - 1;
-
-  return (
-    <div className="carousel" aria-label="Members carousel">
-      <div className="carousel__viewport" ref={viewportRef}>
-        <div className="carousel__track" style={trackStyle}>
-          {Array.from({ length: totalPages }).map((_, p) => (
-            <div className="carousel__page" key={p}>
-              {pageMembers(p).map((m, idx) => (
-                <MemberCard key={`${m.name}-${idx}`} {...m} />
-              ))}
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <button className="carousel__arrow" disabled={!canPrev} onClick={() => go(page - 1)} aria-label="Previous">‹</button>
-      <button className="carousel__arrow carousel__arrow--next" disabled={!canNext} onClick={() => go(page + 1)} aria-label="Next">›</button>
-
-      <div className="carousel__dots" role="tablist" aria-label="Pagination dots">
-        {Array.from({ length: totalPages }).map((_, p) => (
-          <button
-            key={p}
-            className={`carousel__dot ${p === page ? 'is-active' : ''}`}
-            onClick={() => go(p)}
-            aria-label={`Go to page ${p + 1}`}
-            aria-selected={p === page}
-          />
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function DepartmentSection({ title, headMale, headFemale, members }) {
-  const useCarousel = members.length > 5;
-  return (
-    <section className="dept-wrap">
-      <div className="dept-header">
-        <div className="dept-eyebrow">DEPARTMENT</div>
-        <h3 className="dept-title">{title}</h3>
-      </div>
-
-      <div className="dept-glass glass-card" style={{ background: 'rgba(255,255,255,0.03)', borderColor: 'rgba(56,189,248,0.18)' }}>
-        <div className="dept-inner">
-          <FadeInSection>
-            <div className="heads-grid">
-              <HeadCard genderLabel="Male Head" {...headMale} />
-              <HeadCard genderLabel="Female Head" {...headFemale} />
-            </div>
-          </FadeInSection>
-
-          <div className="dept-members">
-            <FadeInSection>
-              {useCarousel ? <MembersCarousel members={members} /> : <MembersGrid members={members} />}
-            </FadeInSection>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-const departments = [
-
-].map((d) => ({
-  ...d,
-  headMale: { name: 'Name', photo: `/image/${d.key}/male-head.jpg`, linkedinHref: '#' },
-  headFemale: { name: 'Name', photo: `/image/${d.key}/female-head.jpg`, linkedinHref: '#' },
-  members: Array.from({ length: 8 }).map((_, i) => ({
-    name: `Member ${i + 1}`,
-    role: 'Member',
-    photo: `/image/${d.key}/member${i + 1}.jpg`,
-    linkedinHref: '#',
-  })),
-}));
-
-/* ============================================================
    PAGE
    ============================================================ */
 
 export default function TeamPage() {
-  const [activeTeam, setActiveTeam] = useState(null);
-
-  useEffect(() => {
-    if (activeTeam) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
-    return () => {
-      document.body.style.overflow = '';
-    };
-  }, [activeTeam]);
-
   return (
     <main
       style={{
@@ -905,54 +497,6 @@ export default function TeamPage() {
           100% { transform: translateX(200%) skewX(-15deg); }
         }
 
-        /* ---------------- SPLIT COMMUNITY STYLES ---------------- */
-        .split-community .split-card--left {
-          opacity: 0;
-          transform: translateX(-50px) scale(0.97);
-          transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
-        }
-        .split-community .split-card--right {
-          opacity: 0;
-          transform: translateX(50px) scale(0.97);
-          transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
-          transition-delay: 0.15s;
-        }
-        .split-community--in .split-card--left,
-        .split-community--in .split-card--right {
-          opacity: 1;
-          transform: translateX(0) scale(1);
-        }
-
-        .split-connector {
-          position: absolute;
-          left: 50%;
-          top: 55%;
-          width: 32px;
-          height: 2px;
-          background: #38bdf8;
-          box-shadow: 0 0 12px #38bdf8, 0 0 24px #0ea5e9;
-          transform: translate(-50%, -50%);
-          z-index: 1;
-          opacity: 0;
-          transition: opacity 0.8s ease;
-          transition-delay: 0.4s;
-        }
-        .split-community--in .split-connector {
-          opacity: 0.8;
-        }
-
-        @media (max-width: 768px) {
-          .split-community__grid {
-            grid-template-columns: 1fr !important;
-            gap: 20px !important;
-          }
-          .split-connector {
-            display: none;
-          }
-          .split-card {
-            aspect-ratio: 16/7 !important;
-          }
-        }
         @media (prefers-reduced-motion: reduce) {
           *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
         }
@@ -963,27 +507,8 @@ export default function TeamPage() {
         .team-section-title__accent{color:#38bdf8;text-shadow:0 0 20px rgba(56,189,248,0.5);}
 
         .container-1300{max-width:1320px;margin:0 auto;padding:0 20px;}
-        .premium-center-card{max-width:1080px;margin:0 auto;}
-
-        .section-hidden{opacity:0;transform:translateY(28px);}
-        .section-visible{opacity:1;transform:translateY(0);transition:opacity 700ms cubic-bezier(.2,.9,.2,1), transform 700ms cubic-bezier(.2,.9,.2,1);}
 
         /* ---------------- HERO MORPH ---------------- */
-        .hero-morph{position:relative;}
-        .hero-morph__spacer{height:70vh;}
-        .hero-morph__sticky{
-          position:sticky; top:84px;
-          display:flex; flex-direction:column; align-items:center; gap:14px;
-          padding:18px 0 6px;
-          z-index:1;
-        }
-        .hero-morph__card{
-          position:relative; overflow:hidden; isolation:isolate;
-          box-shadow:0 0 60px rgba(56,189,248,0.18), 0 30px 80px rgba(0,0,0,0.55);
-          border:1px solid rgba(56,189,248,0.25);
-          will-change:width,border-radius,aspect-ratio;
-        }
-        .hero-morph__img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 60ms linear;}
         .hero-morph__overlay{
           position:absolute;inset:0;
           background:linear-gradient(110deg, rgba(56,189,248,0.22) 0%, rgba(56,189,248,0.06) 40%, rgba(3,7,18,0.7) 100%);
@@ -994,19 +519,9 @@ export default function TeamPage() {
           background:radial-gradient(420px circle at var(--gx,50%) var(--gy,50%), rgba(56,189,248,0.35), transparent 60%);
           opacity:0.9; filter:blur(6px); pointer-events:none;
         }
-        .hero-morph__sweep{
-          position:absolute; top:-20%; width:16%; height:140%;
-          background:linear-gradient(100deg, transparent, rgba(255,255,255,0.18), transparent);
-          transform:skewX(-18deg); pointer-events:none; mix-blend-mode:screen;
-          transition:left 60ms linear;
-        }
         .hero-morph__panel{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:min(92%, 760px);transition:opacity 200ms linear;}
         .hero-morph__panel-inner{padding:20px 22px;border-radius:18px;background:rgba(255,255,255,0.05);border:1px solid rgba(56,189,248,0.22);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 0 28px rgba(56,189,248,0.12);text-align:center;}
         .hero-morph__title{font-family:'Orbitron',sans-serif;font-weight:900;letter-spacing:0.12em;text-transform:uppercase;color:#fff;font-size:clamp(1.6rem,4vw,2.6rem);margin:0;}
-        .hero-morph__subtitle{margin-top:10px;color:rgba(255,255,255,0.7);font-size:clamp(0.92rem,2vw,1.05rem);line-height:1.6;}
-        .hero-morph__hint{display:flex;flex-direction:column;align-items:center;gap:8px;color:rgba(56,189,248,0.85);font-family:'Inter',sans-serif;font-size:0.7rem;letter-spacing:0.3em;text-transform:uppercase;transition:opacity 200ms linear;}
-        .hero-morph__hint-line{width:1px;height:34px;background:linear-gradient(180deg, rgba(56,189,248,0.9), transparent);animation:hintPulse 1.8s ease-in-out infinite;}
-        @keyframes hintPulse{0%,100%{opacity:0.3;transform:scaleY(0.7);}50%{opacity:1;transform:scaleY(1);}}
 
         .particle-field{position:absolute;inset:0;overflow:hidden;pointer-events:none;}
         .particle-field__dot{
@@ -1086,7 +601,7 @@ export default function TeamPage() {
         .premium-card__bio{margin:10px 0 0;color:rgba(255,255,255,0.65);font-family:'Inter',sans-serif;font-size:0.85rem;line-height:1.55;}
         .premium-card__social{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;}
 
-        .premium-card--in:nth-child(odd){animation:cardBurst .6s cubic-bezier(.2,.9,.2,1) both;}
+        .premium-card--in:nth-child(odd),
         .premium-card--in:nth-child(even){animation:cardBurst .6s cubic-bezier(.2,.9,.2,1) both;}
         @keyframes cardBurst{0%{filter:drop-shadow(0 0 0 rgba(56,189,248,0));}60%{filter:drop-shadow(0 0 18px rgba(56,189,248,0.35));}100%{filter:drop-shadow(0 0 0 rgba(56,189,248,0));}}
 
@@ -1094,68 +609,17 @@ export default function TeamPage() {
         .social-icon{width:30px;height:30px;border-radius:999px;border:1px solid rgba(56,189,248,0.25);background:rgba(56,189,248,0.06);box-shadow:0 0 18px rgba(56,189,248,0.1);color:#38bdf8;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease, background .2s ease;}
         .social-icon:hover{transform:translateY(-3px) scale(1.07);box-shadow:0 0 26px rgba(56,189,248,0.32);border-color:rgba(56,189,248,0.6);background:rgba(56,189,248,0.12);}
         .social-icon--disabled{opacity:0.45;}
-
-        /* ---------------- DEPARTMENTS ---------------- */
-        .dept-wrap{padding:54px 0;}
-        .dept-header{text-align:center;margin-bottom:18px;}
-        .dept-eyebrow{color:#38bdf8;font-size:0.65rem;letter-spacing:0.35em;text-transform:uppercase;font-weight:600;margin-bottom:10px;font-family:'Inter',sans-serif;}
-        .dept-title{font-family:'Orbitron',sans-serif;font-weight:900;letter-spacing:0.12em;text-transform:uppercase;color:#fff;font-size:clamp(1.5rem,3.6vw,2.2rem);margin:0;}
-        .dept-glass{border-radius:22px;box-shadow:0 0 28px rgba(56,189,248,0.10);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);}
-        .dept-inner{padding:22px;max-width:1250px;margin:0 auto;}
-        .dept-members{margin-top:22px;}
-
-        .heads-grid{display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:16px;justify-content:center;}
-        .head-card{border-radius:20px;border:1px solid rgba(56,189,248,0.20);background:rgba(0,0,0,0.12);overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:18px 14px;box-shadow:0 0 26px rgba(56,189,248,0.10);transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;}
-        .head-card:hover{transform:translateY(-3px);box-shadow:0 0 34px rgba(56,189,248,0.22);border-color:rgba(56,189,248,0.48);}
-        .head-card__photo{width:118px;height:118px;border-radius:999px;border:1px solid rgba(56,189,248,0.26);background:rgba(56,189,248,0.06);overflow:hidden;box-shadow:0 0 24px rgba(56,189,248,0.12);}
-        .head-card__meta{text-align:center;margin-top:14px;}
-        .head-card__label{color:rgba(56,189,248,0.95);font-family:'Inter',sans-serif;font-weight:700;font-size:0.85rem;letter-spacing:0.03em;}
-        .head-card__name{margin-top:8px;font-family:'Orbitron',sans-serif;font-weight:900;color:#fff;font-size:1.15rem;letter-spacing:0.06em;}
-        .head-card__title{margin-top:8px;color:rgba(255,255,255,0.7);font-family:'Inter',sans-serif;font-weight:600;font-size:0.9rem;}
-        .head-card__social{margin-top:12px;display:flex;justify-content:center;}
-        @media (max-width:640px){.heads-grid{grid-template-columns:1fr;}.head-card__photo{width:108px;height:108px;}}
-
-        .members-grid{display:grid;gap:16px;justify-content:center;grid-template-columns:repeat(4, minmax(0, 1fr));}
-        @media (max-width:1100px){.members-grid{grid-template-columns:repeat(3, minmax(0, 1fr));}}
-        @media (max-width:860px){.members-grid{grid-template-columns:repeat(2, minmax(0, 1fr));}}
-        @media (max-width:640px){.members-grid{grid-template-columns:repeat(1, minmax(0, 1fr));}}
-
-        .member-card{border-radius:16px;border:1px solid rgba(56,189,248,0.14);background:rgba(255,255,255,0.02);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:14px 12px;box-shadow:0 0 22px rgba(56,189,248,0.08);transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease;display:flex;flex-direction:column;align-items:center;}
-        .member-card:hover{transform:translateY(-3px);border-color:rgba(56,189,248,0.45);box-shadow:0 0 34px rgba(56,189,248,0.22);}
-        .member-card__avatar{width:78px;height:78px;border-radius:999px;border:1px solid rgba(56,189,248,0.22);background:rgba(56,189,248,0.06);overflow:hidden;box-shadow:0 0 18px rgba(56,189,248,0.12);}
-        .member-card__name{text-align:center;margin-top:12px;font-family:'Orbitron',sans-serif;font-weight:900;color:#fff;font-size:0.98rem;letter-spacing:0.04em;}
-        .member-card__role{text-align:center;margin-top:8px;color:rgba(56,189,248,0.95);font-family:'Inter',sans-serif;font-weight:700;font-size:0.85rem;}
-        .member-card__social{margin-top:12px;display:flex;justify-content:center;min-height:28px;}
-
-        .carousel{position:relative;max-width:1200px;margin:0 auto;}
-        .carousel__viewport{overflow:hidden;border-radius:18px;}
-        .carousel__track{display:flex;transition:transform 500ms cubic-bezier(.2,.9,.2,1);}
-        .carousel__page{min-width:100%;padding:10px 6px;display:grid;gap:16px;justify-content:center;grid-template-columns:repeat(4, minmax(0, 1fr));}
-        @media (max-width:1100px){.carousel__page{grid-template-columns:repeat(3, minmax(0, 1fr));}}
-        @media (max-width:860px){.carousel__page{grid-template-columns:repeat(2, minmax(0, 1fr));}}
-        @media (max-width:640px){.carousel__page{grid-template-columns:repeat(1, minmax(0, 1fr));}}
-
-        .carousel__arrow{position:absolute;top:50%;transform:translateY(-50%);left:6px;width:44px;height:44px;border-radius:999px;border:1px solid rgba(56,189,248,0.22);background:rgba(0,0,0,0.25);color:#38bdf8;font-size:24px;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 0 24px rgba(56,189,248,0.14);transition:transform .2s ease, box-shadow .2s ease, opacity .2s ease;}
-        .carousel__arrow:hover{transform:translateY(-50%) scale(1.04);box-shadow:0 0 34px rgba(56,189,248,0.22);}
-        .carousel__arrow:disabled{opacity:0.35;cursor:not-allowed;box-shadow:none;}
-        .carousel__arrow--next{left:auto;right:6px;}
-
-        .carousel__dots{display:flex;gap:10px;justify-content:center;margin-top:14px;}
-        .carousel__dot{width:10px;height:10px;border-radius:999px;border:1px solid rgba(56,189,248,0.35);background:rgba(56,189,248,0.12);cursor:pointer;transition:transform .2s ease, background .2s ease, box-shadow .2s ease;}
-        .carousel__dot.is-active{background:rgba(56,189,248,0.85);box-shadow:0 0 18px rgba(56,189,248,0.35);transform:scale(1.2);}
       `}</style>
 
       <TeamHero />
 
-      <AnimatePresence>
-        {activeTeam && (
-          <TeamDetailModal
-            team={activeTeam}
-            onClose={() => setActiveTeam(null)}
-          />
-        )}
-      </AnimatePresence>
+      <div style={{ padding: '18px 0 6px' }}>
+        <div className="container-1300">
+          <SectionTitle eyebrow="DEPARTMENT LEADERSHIP" title="FACULTY" accentWord="MENTORS" />
+        </div>
+      </div>
 
+      <FacultySpotlight data={hodCoordinator} />
       <FacultySpotlight data={facultyCoordinator} />
 
       <div style={{ padding: '36px 0 10px' }}>
@@ -1171,16 +635,6 @@ export default function TeamPage() {
           <PremiumGrid people={leadsTeam} variant="leads" />
         </div>
       </div>
-
-      {departments.map((d) => (
-        <DepartmentSection
-          key={d.title}
-          title={d.title}
-          headMale={d.headMale}
-          headFemale={d.headFemale}
-          members={d.members}
-        />
-      ))}
 
       <div style={{ height: 64 }} />
     </main>

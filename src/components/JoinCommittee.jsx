@@ -1,14 +1,5 @@
 import { Link } from 'react-router-dom';
 
-const ROLES = [
-  { icon: '💡', title: 'Technical Lead', desc: 'Drive workshops, hackathons, and tech initiatives.' },
-  { icon: '🎨', title: 'Design Team', desc: 'Craft branding, posters, and visual identity.' },
-  { icon: '📢', title: 'PR & Outreach', desc: 'Manage social media, communication, and partnerships.' },
-  { icon: '⚙️', title: 'Web & Development', desc: 'Build and maintain chapter websites and tools.' },
-  { icon: '🏅', title: 'Event Management', desc: 'Plan and execute seamless chapter events.' },
-  { icon: '🤝', title: 'Sponsorship', desc: 'Secure industry sponsorships and collaborations.' },
-];
-
 export default function JoinCommittee() {
   return (
     <section

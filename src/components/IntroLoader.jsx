@@ -4,17 +4,6 @@ import './IntroLoader.css';
 
 const SESSION_KEY = 'acm_intro_seen_v2';
 
-// When used through introLoaderGate, we should not pre-set sessionStorage here.
-// The gate will start the loader only when needed.
-function shouldSkipFromSessionStorage(sessionKey) {
-  try {
-    const key = sessionKey || SESSION_KEY;
-    return window.sessionStorage?.getItem(key);
-  } catch {
-    return null;
-  }
-}
-
 
 function usePrefersReducedMotion() {
   const [reduced, setReduced] = useState(false);
@@ -162,11 +151,12 @@ export default function IntroLoader({ onDone, sessionKey } = {}) {
 
 
   useEffect(() => {
-    const seen = sessionStorage.getItem(SESSION_KEY);
+    const key = sessionKey || SESSION_KEY;
+    const seen = sessionStorage.getItem(key);
     if (seen) return;
-    sessionStorage.setItem(SESSION_KEY, '1');
+    sessionStorage.setItem(key, '1');
     setShouldShow(true);
-  }, []);
+  }, [sessionKey]);
 
   useEffect(() => {
     if (!shouldShow) return;
