@@ -145,10 +145,7 @@ export default function IntroLoader({ onDone, sessionKey } = {}) {
   const prefersReducedMotion = usePrefersReducedMotion();
 
   const [shouldShow, setShouldShow] = useState(false);
-  const [phase, setPhase] = useState('init'); // init | running | done
-
   const [didNotifyDone, setDidNotifyDone] = useState(false);
-
 
   useEffect(() => {
     const key = sessionKey || SESSION_KEY;
@@ -161,18 +158,7 @@ export default function IntroLoader({ onDone, sessionKey } = {}) {
   useEffect(() => {
     if (!shouldShow) return;
 
-    const totalMs = prefersReducedMotion ? 800 : 2400;
-
-    // Stage timeline (fast, crisp entrance)
-    const timers = [];
-
-    timers.push(
-      window.setTimeout(() => setPhase('running'), prefersReducedMotion ? 10 : 0),
-    );
-    // Ensure final fade-out begins before unmount
-    timers.push(
-      window.setTimeout(() => setPhase('done'), totalMs - (prefersReducedMotion ? 180 : 450)),
-    );
+    const totalMs = prefersReducedMotion ? 1000 : 4200;
 
     const t = window.setTimeout(() => {
       // Notify gate exactly once so the real site mounts.
@@ -189,11 +175,8 @@ export default function IntroLoader({ onDone, sessionKey } = {}) {
       setShouldShow(false);
     }, totalMs);
 
-
-    timers.push(t);
-
     return () => {
-      timers.forEach(clearTimeout);
+      window.clearTimeout(t);
     };
   }, [shouldShow, prefersReducedMotion, onDone, didNotifyDone]);
 
@@ -319,7 +302,7 @@ export default function IntroLoader({ onDone, sessionKey } = {}) {
         fill: 'forwards',
       },
     );
-  }, [shouldShow, prefersReducedMotion, phase]);
+  }, [shouldShow, prefersReducedMotion]);
 
   if (!shouldShow) return null;
 
