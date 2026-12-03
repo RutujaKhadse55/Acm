@@ -45,7 +45,7 @@ const leadsTeam = [
   { name: 'Yuvraj Kadam', role: 'Team Head', domain: 'Social Media Team', image: '/Images/team/yuvraj.png', linkedin: '#' },
 ];
 
-const teamHeroImage = '/Images/events/maingroup.jpeg';
+const teamHeroImage = '/Images/team/teamacmgroup.jpeg';
 
 /* ============================================================
    SHARED PRIMITIVES

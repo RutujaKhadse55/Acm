@@ -1,4 +1,5 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { useEffect } from 'react';
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 
@@ -8,10 +9,22 @@ import TeamPage from './pages/TeamPage';
 import BackgroundBlobs from './components/BackgroundBlobs';
 import AchievementsPage from './pages/AchievementsPage';
 import ApplyPage from './pages/ApplyPage';
+import InsightsPage from './pages/InsightsPage';
+
+function ScrollToTop() {
+  const { pathname, hash } = useLocation();
+  useEffect(() => {
+    if (!hash) {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+  }, [pathname, hash]);
+  return null;
+}
 
 export default function App() {
   return (
     <BrowserRouter>
+      <ScrollToTop />
       <div className="flex flex-col min-h-screen" >
         <BackgroundBlobs />
         <Navbar />
@@ -21,6 +34,7 @@ export default function App() {
           <Route path="/events" element={<EventsPage />} />
           <Route path="/team" element={<TeamPage />} />
           <Route path="/achievements" element={<AchievementsPage />} />
+          <Route path="/insights" element={<InsightsPage />} />
           <Route path="/apply" element={<ApplyPage />} />
         </Routes>
         <Footer />

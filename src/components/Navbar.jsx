@@ -6,6 +6,7 @@ const NAV_LINKS = [
   { label: "Home", to: "/" },
   { label: "Events", to: "/events" },
   { label: "Achievements", to: "/achievements" },
+  { label: "Insights", to: "/insights" },
   { label: "Team", to: "/team" },
   { label: "About", to: "/#about" },
 ];
@@ -213,6 +214,16 @@ export default function Navbar() {
                   </li>
                 );
               })}
+              <li style={{ paddingTop: "12px" }}>
+                <Link
+                  to="/apply"
+                  className="nav-join-btn"
+                  style={{ display: "inline-flex", width: "100%", justifyContent: "center", padding: "10px 16px" }}
+                >
+                  <span style={{ fontSize: '0.8rem' }}>🚀</span>
+                  Join ACM RSCOE
+                </Link>
+              </li>
             </ul>
           </motion.div>
         )}

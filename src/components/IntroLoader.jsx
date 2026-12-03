@@ -161,12 +161,9 @@ export default function IntroLoader({ onDone, sessionKey } = {}) {
   useEffect(() => {
     if (!shouldShow) return;
 
-    const totalMs = prefersReducedMotion ? 1200 : 4200;
+    const totalMs = prefersReducedMotion ? 800 : 2400;
 
-
-
-
-    // Stage timeline (sum ~4.2s; cinematic feel)
+    // Stage timeline (fast, crisp entrance)
     const timers = [];
 
     timers.push(
@@ -174,7 +171,7 @@ export default function IntroLoader({ onDone, sessionKey } = {}) {
     );
     // Ensure final fade-out begins before unmount
     timers.push(
-      window.setTimeout(() => setPhase('done'), totalMs - (prefersReducedMotion ? 200 : 550)),
+      window.setTimeout(() => setPhase('done'), totalMs - (prefersReducedMotion ? 180 : 450)),
     );
 
     const t = window.setTimeout(() => {
@@ -199,6 +196,18 @@ export default function IntroLoader({ onDone, sessionKey } = {}) {
       timers.forEach(clearTimeout);
     };
   }, [shouldShow, prefersReducedMotion, onDone, didNotifyDone]);
+
+  const handleSkip = () => {
+    if (!didNotifyDone) {
+      setDidNotifyDone(true);
+      try {
+        onDone?.();
+      } catch {
+        // ignore
+      }
+    }
+    setShouldShow(false);
+  };
 
 
   useEffect(() => {
@@ -316,6 +325,14 @@ export default function IntroLoader({ onDone, sessionKey } = {}) {
 
   return (
     <div className="intro-loader" role="status" aria-live="polite">
+      <button
+        type="button"
+        onClick={handleSkip}
+        className="intro-loader__skip"
+        aria-label="Skip intro animation"
+      >
+        Skip Intro →
+      </button>
       <div className="intro-loader__bg">
         <div className="intro-loader__vignette" aria-hidden="true" />
         <div className="intro-loader__light" aria-hidden="true" />

@@ -226,7 +226,11 @@ const ACHIEVEMENTS = [
     highlight: '✨ 2nd Prize — Insight Track by Data Axel',
     gradient: 'linear-gradient(135deg, rgba(148,163,184,0.12), rgba(100,116,139,0.05))',
     borderColor: 'rgba(148,163,184,0.3)', glowColor: 'rgba(148,163,184,0.15)',
-    images: []
+    images: [
+      '/Images/harshalborse/WhatsApp Image 2026-12-01 at 10.34.34 PM.jpeg',
+      '/Images/harshalborse/WhatsApp Image 2026-12-01 at 10.34.34 PM (1).jpeg',
+      '/Images/harshalborse/WhatsApp Image 2026-12-01 at 10.34.35 PM.jpeg',
+    ]
   },
   {
     id: 12, emoji: '🥇',
@@ -240,7 +244,10 @@ const ACHIEVEMENTS = [
     highlight: '🌱 1st Prize in Agri-Tech Track for Sustainable Innovation',
     gradient: 'linear-gradient(135deg, rgba(52,211,153,0.14), rgba(251,191,36,0.06))',
     borderColor: 'rgba(52,211,153,0.35)', glowColor: 'rgba(52,211,153,0.18)',
-    images: []
+    images: [
+      '/Images/agritech/WhatsApp Image 2026-12-01 at 10.33.22 PM.jpeg',
+      '/Images/agritech/WhatsApp Image 2026-12-01 at 10.33.22 PM (1).jpeg',
+    ]
   },
   {
     id: 13, emoji: '🥇',
@@ -254,7 +261,10 @@ const ACHIEVEMENTS = [
     highlight: '🏆 1st Rank Champions — Team DOMINATOR',
     gradient: 'linear-gradient(135deg, rgba(251,191,36,0.14), rgba(168,85,247,0.07))',
     borderColor: 'rgba(251,191,36,0.35)', glowColor: 'rgba(251,191,36,0.2)',
-    images: []
+    images: [
+      '/Images/yuvraj/WhatsApp Image 2026-12-01 at 10.32.47 PM.jpeg',
+      '/Images/yuvraj/WhatsApp Image 2026-12-01 at 10.32.47 PM (1).jpeg',
+    ]
   },
 ];
 

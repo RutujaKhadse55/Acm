@@ -11,6 +11,32 @@
   user-select: none;
 }
 
+.intro-loader__skip {
+  position: fixed;
+  top: 20px;
+  right: 24px;
+  z-index: 10002;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  background: rgba(3, 7, 18, 0.72);
+  backdrop-filter: blur(10px);
+  color: #7dd3fc;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.intro-loader__skip:hover {
+  background: rgba(56, 189, 248, 0.2);
+  color: #fff;
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
+}
+
 .intro-loader__bg {
   position: absolute;
   inset: 0;

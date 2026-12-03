@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { Link } from 'react-router-dom';
 
 export default function ApplyPage() {
     const [formData, setFormData] = useState({
@@ -27,17 +28,18 @@ export default function ApplyPage() {
 
     const [submitted, setSubmitted] = useState(false);
     const [submitting, setSubmitting] = useState(false);
+    const [teamError, setTeamError] = useState('');
 
     const teamOptions = [
         'Web Team',
         'Design Team',
-        'Creative Team',
-        'Photography Team',
-        'Videography Team',
-        'Content Team',
-        'Social Media Team',
-        'PR team',
-        'Sponsorship Team'
+        'PR Team',
+        'Event Management Team',
+        'Video Editing Team',
+        'AI/ML Team',
+        'Android Team',
+        'Sponsorship Team',
+        'Social Media Team'
     ];
 
     const handleInputChange = (e) => {
@@ -49,6 +51,7 @@ export default function ApplyPage() {
     };
 
     const handleTeamCheckbox = (teamName) => {
+        setTeamError('');
         setFormData(prev => {
             const alreadySelected = prev.teams.includes(teamName);
             const updatedTeams = alreadySelected
@@ -120,6 +123,11 @@ export default function ApplyPage() {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+        if (!formData.teams || formData.teams.length === 0) {
+            setTeamError('Please select at least one preferred team to continue.');
+            return;
+        }
+        setTeamError('');
         setSubmitting(true);
 
         // 1. Save submission details in Local Storage
@@ -359,7 +367,23 @@ Achievements: ${formData.achievements || 'None'}
                             }}
                         >
                             {/* Header */}
-                            <div style={{ textAlign: 'center', marginBottom: '40px' }}>
+                            <div style={{ textAlign: 'center', marginBottom: '32px' }}>
+                                <span style={{
+                                    display: 'inline-block',
+                                    padding: '4px 14px',
+                                    borderRadius: '999px',
+                                    background: 'rgba(56,189,248,0.1)',
+                                    border: '1px solid rgba(56,189,248,0.3)',
+                                    color: '#38bdf8',
+                                    fontFamily: 'Inter, sans-serif',
+                                    fontSize: '0.65rem',
+                                    fontWeight: 700,
+                                    letterSpacing: '0.2em',
+                                    textTransform: 'uppercase',
+                                    marginBottom: '14px'
+                                }}>
+                                    2026–27 Recruitment Open
+                                </span>
                                 <h1 style={{
                                     fontFamily: 'Orbitron, sans-serif',
                                     fontSize: 'clamp(1.5rem, 3vw, 2.2rem)',
@@ -376,10 +400,31 @@ Achievements: ${formData.achievements || 'None'}
                                     fontSize: '0.9rem',
                                     lineHeight: 1.6,
                                     maxWidth: '600px',
-                                    margin: '0 auto'
+                                    margin: '0 auto 20px'
                                 }}>
-                                    Thank you for your interest in joining ACM RSCOE Student Chapter. Please complete the following information so that we can connect you with the appropriate team.
+                                    Join one of RSCOE's most active technical student chapters. Collaborate on real builds, lead flagship events, and connect with the global ACM community.
                                 </p>
+                                <div style={{
+                                    display: 'flex',
+                                    flexWrap: 'wrap',
+                                    justifyContent: 'center',
+                                    gap: '8px'
+                                }}>
+                                    {['ACM Digital Library Access', 'National Hackathon Teams', 'Hands-on Tech Workshops', 'Leadership & Mentorship'].map((perk) => (
+                                        <span key={perk} style={{
+                                            padding: '5px 12px',
+                                            borderRadius: '8px',
+                                            background: 'rgba(255,255,255,0.03)',
+                                            border: '1px solid rgba(56,189,248,0.18)',
+                                            color: '#bae6fd',
+                                            fontSize: '0.7rem',
+                                            fontFamily: 'Inter, sans-serif',
+                                            fontWeight: 500
+                                        }}>
+                                            ✓ {perk}
+                                        </span>
+                                    ))}
+                                </div>
                             </div>
 
                             <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '28px' }}>
@@ -456,22 +501,24 @@ Achievements: ${formData.achievements || 'None'}
                                         {teamOptions.map(team => {
                                             const selected = formData.teams.includes(team);
                                             return (
-                                                <div
+                                                <button
+                                                    type="button"
                                                     key={team}
                                                     onClick={() => handleTeamCheckbox(team)}
                                                     style={{
                                                         padding: '12px 16px',
                                                         borderRadius: '10px',
-                                                        background: selected ? 'rgba(56,189,248,0.1)' : 'rgba(255,255,255,0.03)',
+                                                        background: selected ? 'rgba(56,189,248,0.12)' : 'rgba(255,255,255,0.03)',
                                                         border: selected ? '1px solid #38bdf8' : '1px solid rgba(255,255,255,0.08)',
-                                                        color: selected ? '#38bdf8' : 'rgba(255,255,255,0.7)',
+                                                        color: selected ? '#38bdf8' : 'rgba(255,255,255,0.75)',
                                                         cursor: 'pointer',
                                                         transition: 'all 0.25s ease',
                                                         fontFamily: 'Inter, sans-serif',
                                                         fontSize: '0.78rem',
                                                         display: 'flex',
                                                         alignItems: 'center',
-                                                        gap: '10px'
+                                                        gap: '10px',
+                                                        textAlign: 'left'
                                                     }}
                                                 >
                                                     <div style={{
@@ -482,15 +529,21 @@ Achievements: ${formData.achievements || 'None'}
                                                         display: 'flex',
                                                         alignItems: 'center',
                                                         justifyContent: 'center',
-                                                        fontSize: '0.6rem'
+                                                        fontSize: '0.6rem',
+                                                        flexShrink: 0
                                                     }}>
                                                         {selected && '✓'}
                                                     </div>
                                                     {team}
-                                                </div>
+                                                </button>
                                             );
                                         })}
                                     </div>
+                                    {teamError && (
+                                        <p role="alert" style={{ color: '#f87171', fontSize: '0.78rem', marginTop: '10px', fontFamily: 'Inter, sans-serif' }}>
+                                            {teamError}
+                                        </p>
+                                    )}
                                 </fieldset>
 
                                 {/* Group 4: Projects & Experience */}
@@ -658,27 +711,41 @@ Achievements: ${formData.achievements || 'None'}
                             }}>
                                 Thank you for applying to the ACM RSCOE Student Chapter. Our team will review your application and reach out to you via email shortly!
                             </p>
-                            <a
-                                href="/"
-                                style={{
-                                    display: 'inline-flex',
-                                    alignItems: 'center',
-                                    padding: '12px 28px',
-                                    borderRadius: '10px',
-                                    background: 'rgba(255,255,255,0.05)',
-                                    border: '1px solid rgba(255,255,255,0.1)',
-                                    color: '#fff',
-                                    textDecoration: 'none',
-                                    fontSize: '0.75rem',
-                                    fontFamily: 'Orbitron, sans-serif',
-                                    letterSpacing: '0.12em',
-                                    textTransform: 'uppercase',
-                                    transition: 'all 0.3s ease'
-                                }}
-                                className="success-home-btn"
-                            >
-                                Go Back Home
-                            </a>
+                            <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
+                                <Link
+                                    to="/"
+                                    style={{
+                                        display: 'inline-flex',
+                                        alignItems: 'center',
+                                        padding: '12px 28px',
+                                        borderRadius: '10px',
+                                        background: 'rgba(255,255,255,0.05)',
+                                        border: '1px solid rgba(255,255,255,0.1)',
+                                        color: '#fff',
+                                        textDecoration: 'none',
+                                        fontSize: '0.75rem',
+                                        fontFamily: 'Orbitron, sans-serif',
+                                        letterSpacing: '0.12em',
+                                        textTransform: 'uppercase',
+                                        transition: 'all 0.3s ease'
+                                    }}
+                                    className="success-home-btn"
+                                >
+                                    Go Back Home
+                                </Link>
+                                <Link
+                                    to="/events"
+                                    className="membership-btn-premium"
+                                    style={{
+                                        display: 'inline-flex',
+                                        alignItems: 'center',
+                                        textDecoration: 'none',
+                                        fontSize: '0.75rem',
+                                    }}
+                                >
+                                    Explore Events →
+                                </Link>
+                            </div>
                         </motion.div>
                     )}
                 </AnimatePresence>

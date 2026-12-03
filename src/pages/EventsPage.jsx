@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import EventDetailsModal from '../components/EventDetailsModal';
 
 // ─── Event Data ────────────────────────────────────────────────────────────────
-const EVENTS = [
+const RAW_EVENTS = [
   {
     id: 1,
     title: 'Logica 2.0',
@@ -486,6 +486,13 @@ const EVENTS = [
     tag: 'session',
   },
 ];
+
+const EVENTS = [...RAW_EVENTS].sort((a, b) => {
+  const yearA = Number(String(a.date).match(/\d{4}/)?.[0] || 0);
+  const yearB = Number(String(b.date).match(/\d{4}/)?.[0] || 0);
+  if (yearB !== yearA) return yearB - yearA;
+  return b.id - a.id;
+});
 
 const INTERVAL_MS = 5000;
 

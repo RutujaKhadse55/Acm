@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 
 const fadeUp = {
   hidden: { opacity: 0, y: 50 },
@@ -9,6 +10,7 @@ const fadeUp = {
     transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1], delay },
   }),
 };
+
 function AcmHeroLogo() {
   const [hasError, setHasError] = useState(false);
 
@@ -47,14 +49,25 @@ export default function Hero() {
       {!bgError && (
         <div
           className="absolute inset-0 bg-cover bg-center bg-no-repeat transition-opacity duration-700"
-          style={{ backgroundImage: "url('/Images/rscoe.jpg')" }}
+          style={{
+            backgroundImage: "url('/Images/rscoe.jpg')",
+            filter: 'brightness(1.14) contrast(1.04)',
+          }}
           aria-hidden="true"
           onError={() => setBgError(true)}
         />
       )}
 
-      {/* Dark gradient overlay */}
-
+      {/* Light edge vignette only */}
+      <div
+        aria-hidden="true"
+        style={{
+          position: 'absolute',
+          inset: 0,
+          background: 'linear-gradient(180deg, rgba(3,7,18,0.16) 0%, rgba(3,7,18,0.08) 50%, rgba(3,7,18,0.45) 100%)',
+          pointerEvents: 'none',
+        }}
+      />
 
       {/* Blue glow at bottom */}
       <div
@@ -94,13 +107,10 @@ export default function Hero() {
             className="text-[#38bdf8]"
             style={{ textShadow: '0 0 30px rgba(56,189,248,0.7)' }}
           >
-            ACM
+            ACM{' '}
           </span>
           <span className="text-white">STUDENT CHAPTER</span>
         </motion.h1>
-
-
-
 
         {/* CTA Buttons */}
         <motion.div
@@ -121,21 +131,15 @@ export default function Hero() {
           >
             Explore
           </a>
-          <a
-            href="/apply"
+          <Link
+            to="/apply"
             className="membership-btn-premium"
-            style={{ fontSize: '0.75rem' }}
+            style={{ fontSize: '0.75rem', textDecoration: 'none' }}
           >
             Join ACM
-          </a>
+          </Link>
         </motion.div>
-
       </div>
-
-      {/* Scroll indicator */}
-
-
     </section>
   );
 }
-

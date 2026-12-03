@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 
 /* ── Palette (matches Achievements) ──────────────────────
    --black   : #07090F
@@ -229,10 +230,35 @@ export default function About() {
               ))}
             </ul>
 
-            <a href="/events" className="about-cta">
-              View Events
-              <span className="about-cta__arrow">→</span>
-            </a>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', alignItems: 'center' }}>
+              <Link to="/events" className="about-cta">
+                View Events
+                <span className="about-cta__arrow">→</span>
+              </Link>
+              <a
+                href="https://india.acm.org/"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                  padding: '12px 22px',
+                  fontFamily: '"Inter", sans-serif',
+                  fontSize: '0.74rem',
+                  fontWeight: 700,
+                  letterSpacing: '0.08em',
+                  textTransform: 'uppercase',
+                  color: '#8FB4FF',
+                  textDecoration: 'none',
+                  borderRadius: '999px',
+                  border: '1px solid rgba(143,180,255,0.3)',
+                  background: 'rgba(59,111,224,0.08)',
+                }}
+              >
+                ACM India Portal ↗
+              </a>
+            </div>
           </div>
         </div>
       </div>
