@@ -1,13 +1,18 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 
-const FOOTER_LINKS = ['Home', 'Events', 'Achievements', 'Insights', 'Team', 'Join Chapter', 'About'];
+const FOOTER_LINKS = ['Home', 'Events', 'Calendar', 'Achievements', 'Schools', 'Alumni', 'Insights', 'Blogs', 'Team', 'Chatbot', 'Join Chapter', 'About'];
 const LINK_MAP = {
   Home: '/',
   Events: '/events',
+  Calendar: '/calendar',
   Achievements: '/achievements',
+  Schools: '/schools',
+  Alumni: '/alumni',
   Insights: '/insights',
+  Blogs: '/blogs',
   Team: '/team',
+  Chatbot: '/chatbot',
   'Join Chapter': '/apply',
   About: '/#about',
 };

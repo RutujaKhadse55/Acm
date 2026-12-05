@@ -11,7 +11,9 @@ import {
   Layers,
   Sparkles,
   UserCheck,
+  Users,
 } from 'lucide-react';
+import TechBlogsSection from '../components/TechBlogsSection';
 
 const CHRONICLES = [
   {
@@ -109,6 +111,45 @@ const CHRONICLES = [
       'Formats like our own Trinity (Design, Develop, Deploy) and Logica series bring that same product discipline to campus — giving first- and second-year students hands-on experience before stepping onto national stages.',
     ],
   },
+  {
+    id: 'hackathon-awareness',
+    code: '06',
+    category: 'Hackathon Awareness',
+    title: 'Hackathon Awareness: Conducted by ACM RSCOE Members for Campus Builders',
+    subtitle: 'Peer-led awareness sessions guiding students from first-time curiosity to national hackathon readiness',
+    contributors: 'ACM RSCOE Student Members & Hackathon Finalists',
+    image: '/Images/hackathon awarness/WhatsApp Image 2026-12-04 at 5.40.16 PM.jpeg',
+    gallery: [
+      '/Images/hackathon awarness/WhatsApp Image 2026-12-04 at 5.40.16 PM.jpeg',
+      '/Images/hackathon awarness/WhatsApp Image 2026-12-04 at 5.40.16 PM (1).jpeg',
+      '/Images/hackathon awarness/WhatsApp Image 2026-12-04 at 5.40.16 PM (2).jpeg',
+    ],
+    takeaways: [
+      'Organized and delivered by experienced ACM RSCOE student members and past hackathon winners.',
+      'Covers team formation, problem statement selection, GitHub workflows, MVP scoping, and live pitching.',
+      'Equips first- and second-year students with practical confidence before entering SIH, GEN-AI, and inter-college hackathons.',
+    ],
+    body: [
+      'Many aspiring coders hesitate to enter their first hackathon because they feel unprepared for 24- or 48-hour sprints. To bridge this confidence gap, ACM RSCOE members organized dedicated Hackathon Awareness sessions right on campus.',
+      'Led by ACM student members who have competed and won at state and national levels, the session walked peers through how hackathons actually work—from forming complementary UI, backend, and pitch teams to choosing high-impact problem statements and avoiding scope creep.',
+      'Through live Q&A, real project breakdowns, and hands-on checklists, ACM members turned hackathon curiosity into action—building the next wave of RSCOE competitors.',
+    ],
+  },
+];
+
+const HACKATHON_AWARENESS_PHOTOS = [
+  {
+    src: '/Images/hackathon awarness/WhatsApp Image 2026-12-04 at 5.40.16 PM.jpeg',
+    caption: 'ACM members addressing students during the Hackathon Awareness session',
+  },
+  {
+    src: '/Images/hackathon awarness/WhatsApp Image 2026-12-04 at 5.40.16 PM (1).jpeg',
+    caption: 'Interactive peer discussion on team roles, ideation, and hackathon strategy',
+  },
+  {
+    src: '/Images/hackathon awarness/WhatsApp Image 2026-12-04 at 5.40.16 PM (2).jpeg',
+    caption: 'Guiding students on MVP building, GitHub collaboration, and jury pitching',
+  },
 ];
 
 const IDEAS_LAB = [
@@ -136,6 +177,11 @@ const IDEAS_LAB = [
     num: '05',
     title: 'Community Tech Outreach',
     desc: 'Extending computing curiosity beyond campus through Children’s Day coding sessions and alumni mentorship.',
+  },
+  {
+    num: '06',
+    title: 'Member-Led Hackathon Awareness',
+    desc: 'Peer-driven orientation drives conducted by ACM members to prepare newcomers for national hackathons.',
   },
 ];
 
@@ -191,7 +237,7 @@ export default function InsightsPage() {
         </div>
       </div>
 
-      <div style={{ maxWidth: '1240px', margin: '0 auto', padding: '0 24px 90px', display: 'flex', flexDirection: 'column', gap: '72px' }}>
+      <div className="insights-wrap" style={{ maxWidth: '1240px', margin: '0 auto', padding: '0 24px 90px', display: 'flex', flexDirection: 'column', gap: '72px' }}>
         {/* ── Interactive Chronicle Showcase (matches EventsPage split showcase) ── */}
         <section aria-label="Featured chapter chronicles">
           {/* Selector pills */}
@@ -242,7 +288,7 @@ export default function InsightsPage() {
             }}
           >
             {/* Left: Visual Frame */}
-            <div style={{ position: 'relative', minHeight: '420px', overflow: 'hidden', background: '#030712' }}>
+            <div className="chronicle-media" style={{ position: 'relative', minHeight: '420px', overflow: 'hidden', background: '#030712' }}>
               <AnimatePresence mode="wait">
                 <motion.img
                   key={current.id}
@@ -313,7 +359,7 @@ export default function InsightsPage() {
             </div>
 
             {/* Right: Full Editorial Content */}
-            <div style={{ padding: '34px 36px', display: 'flex', flexDirection: 'column', gap: '18px', borderLeft: '1px solid rgba(56,189,248,0.12)' }}>
+            <div className="chronicle-body" style={{ padding: '34px 36px', display: 'flex', flexDirection: 'column', gap: '18px', borderLeft: '1px solid rgba(56,189,248,0.12)' }}>
               <AnimatePresence mode="wait">
                 <motion.div
                   key={current.id + '-text'}
@@ -364,6 +410,78 @@ export default function InsightsPage() {
             </div>
           </div>
         </section>
+
+        {/* ── Hackathon Awareness Spotlight (Conducted by ACM Members) ── */}
+        <section
+          id="hackathon-awareness"
+          aria-label="Hackathon Awareness by ACM Members"
+          className="glass-card"
+          style={{
+            padding: '30px',
+            background: 'linear-gradient(135deg, rgba(244, 114, 182, 0.08), rgba(56, 189, 248, 0.06), rgba(3, 7, 18, 0.9))',
+            border: '1px solid rgba(56, 189, 248, 0.25)',
+          }}
+        >
+          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '14px', marginBottom: '18px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+              <Users size={20} color="#38bdf8" />
+              <div>
+                <div style={{ color: '#f472b6', fontSize: '0.64rem', letterSpacing: '0.2em', textTransform: 'uppercase', fontWeight: 700 }}>
+                  Peer Mentorship Initiative • Conducted by ACM Members
+                </div>
+                <h2 style={{ fontFamily: 'Orbitron, sans-serif', fontSize: '1.3rem', fontWeight: 900, letterSpacing: '0.06em', textTransform: 'uppercase', color: '#fff', margin: '3px 0 0' }}>
+                  HACKATHON <span style={{ color: '#38bdf8' }}>AWARENESS</span> DRIVE
+                </h2>
+              </div>
+            </div>
+            <span
+              style={{
+                padding: '6px 14px',
+                borderRadius: '999px',
+                background: 'rgba(56,189,248,0.12)',
+                border: '1px solid rgba(56,189,248,0.35)',
+                color: '#7dd3fc',
+                fontSize: '0.7rem',
+                fontWeight: 700,
+              }}
+            >
+              Led by ACM RSCOE Members
+            </span>
+          </div>
+
+          <p style={{ color: 'rgba(255,255,255,0.74)', fontSize: '0.9rem', lineHeight: 1.75, maxWidth: '900px', marginBottom: '22px' }}>
+            Hackathon Awareness is organized and conducted directly by ACM RSCOE student members—sharing practical playbooks on problem selection, Git &amp; GitHub teamwork, rapid MVP building, and confident pitching so every student can step into hackathons prepared.
+          </p>
+
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '16px' }}>
+            {HACKATHON_AWARENESS_PHOTOS.map((photo, idx) => (
+              <figure
+                key={photo.src}
+                style={{
+                  margin: 0,
+                  borderRadius: '14px',
+                  overflow: 'hidden',
+                  border: '1px solid rgba(56,189,248,0.2)',
+                  background: 'rgba(3,7,18,0.72)',
+                }}
+              >
+                <div style={{ height: '190px', overflow: 'hidden' }}>
+                  <img
+                    src={encodeURI(photo.src)}
+                    alt={`Hackathon Awareness by ACM members ${idx + 1}`}
+                    style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 25%' }}
+                  />
+                </div>
+                <figcaption style={{ padding: '12px 14px', color: 'rgba(255,255,255,0.72)', fontSize: '0.78rem', lineHeight: 1.5 }}>
+                  {photo.caption}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+
+        {/* ── Technical Blogs (6 Student-Authored Articles) ────── */}
+        <TechBlogsSection />
 
         {/* ── Ideas Lab (Circuit-styled cards matching Achievements) ── */}
         <section aria-label="Chapter ideas lab">
@@ -529,6 +647,20 @@ export default function InsightsPage() {
         @media (max-width: 900px) {
           .chronicle-shell {
             grid-template-columns: 1fr;
+          }
+          .chronicle-media {
+            min-height: 280px !important;
+          }
+          .chronicle-body {
+            padding: 22px 18px !important;
+            border-left: none !important;
+            border-top: 1px solid rgba(56,189,248,0.12);
+          }
+        }
+        @media (max-width: 640px) {
+          .insights-wrap {
+            padding: 0 14px 64px !important;
+            gap: 48px !important;
           }
         }
       `}</style>

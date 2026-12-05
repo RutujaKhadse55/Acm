@@ -59,6 +59,17 @@ const CHRONICLES = [
     image: '/Images/dominator/WhatsApp Image 2026-12-01 at 10.37.50 PM.jpeg',
     takeaway: 'Architect early, test edge cases live.',
   },
+  {
+    code: '06',
+    pillar: 'Hackathon Awareness',
+    title: 'Hackathon Awareness Drive Led by ACM RSCOE Members',
+    thesis:
+      'Peer-led orientation sessions empowering students to form balanced teams, decode problem statements, and ship their first hackathon demo.',
+    excerpt:
+      'Conducted directly by ACM RSCOE members on 24 August, our Hackathon Awareness sessions demystify ideation, Git collaboration, rapid prototyping, and jury pitching for newcomers.',
+    image: '/Images/hackathon awarness/WhatsApp Image 2026-12-04 at 5.40.16 PM.jpeg',
+    takeaway: 'Every national finalist starts with their first guided hackathon.',
+  },
 ];
 
 export default function InsightsPreview() {
@@ -406,6 +417,18 @@ export default function InsightsPreview() {
         @media (max-width: 900px) {
           .insight-stage {
             grid-template-columns: 1fr;
+          }
+        }
+        @media (max-width: 640px) {
+          .insight-panel__media {
+            height: 190px;
+          }
+          .insight-panel__body {
+            padding: 18px 16px 20px;
+          }
+          .insight-tab {
+            padding: 12px;
+            gap: 10px;
           }
         }
       `}</style>

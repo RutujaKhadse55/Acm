@@ -434,7 +434,7 @@ Achievements: ${formData.achievements || 'None'}
                                     <legend style={{ color: '#38bdf8', fontFamily: 'Orbitron, sans-serif', fontSize: '0.85rem', letterSpacing: '0.1em', marginBottom: '16px', fontWeight: 700, textTransform: 'uppercase' }}>
                                         01. Personal Details
                                     </legend>
-                                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '20px' }}>
+                                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '20px' }}>
                                         <div className="input-group">
                                             <label style={{ display: 'block', color: '#fff', fontSize: '0.75rem', marginBottom: '8px', fontFamily: 'Inter, sans-serif', fontWeight: 600 }}>Full Name *</label>
                                             <input required type="text" name="fullName" value={formData.fullName} onChange={handleInputChange} placeholder="e.g. John Doe" className="form-input" />

@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import EventDetailsModal from '../components/EventDetailsModal';
+import { Link } from 'react-router-dom';
 
 // ─── Event Data ────────────────────────────────────────────────────────────────
 const RAW_EVENTS = [
@@ -639,9 +640,10 @@ export default function EventsPage() {
 
         {/* Main showcase card */}
         <div
+          className="events-showcase-card"
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
             borderRadius: '16px',
             overflow: 'hidden',
             border: '1px solid rgba(56,189,248,0.14)',
@@ -650,6 +652,7 @@ export default function EventsPage() {
         >
           {/* LEFT: Image Area */}
           <div
+            className="events-showcase-media"
             style={{ position: 'relative', minHeight: '460px', overflow: 'hidden' }}
             onMouseEnter={() => setIsPaused(true)}
             onMouseLeave={() => setIsPaused(false)}
@@ -703,7 +706,7 @@ export default function EventsPage() {
               </div>
 
               {/* Thumbnails */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', overflowX: 'auto', maxWidth: '100%', paddingBottom: '4px', scrollbarWidth: 'none' }}>
                 {EVENTS.map((ev, i) => (
                   <button
                     key={ev.id}
@@ -731,6 +734,7 @@ export default function EventsPage() {
 
           {/* RIGHT: Info Panel */}
           <div
+            className="events-showcase-info"
             style={{
               display: 'flex',
               flexDirection: 'column',
@@ -739,6 +743,7 @@ export default function EventsPage() {
               borderLeft: '1px solid rgba(56,189,248,0.1)',
               position: 'relative',
               minHeight: '460px',
+              minWidth: 0,
             }}
           >
             {/* Bg glow */}
@@ -805,8 +810,41 @@ export default function EventsPage() {
           </div>
         </div>
 
+        {/* ── Academic Calendar 2026–2027 Banner ──────────────── */}
+        <div
+          style={{
+            marginTop: '56px',
+            padding: '24px 28px',
+            borderRadius: '18px',
+            background: 'rgba(255, 255, 255, 0.96)',
+            color: '#0f172a',
+            border: '1px solid rgba(56,189,248,0.38)',
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: '16px',
+          }}
+        >
+          <div>
+            <div style={{ fontSize: '0.68rem', fontWeight: 800, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#0284c7', marginBottom: '4px' }}>
+              Academic Year 2026 – 2027
+            </div>
+            <h2 style={{ fontFamily: 'Orbitron, sans-serif', fontSize: '1.15rem', fontWeight: 900, color: '#0f172a', margin: 0 }}>
+              Looking for Upcoming Semester I &amp; II Dates?
+            </h2>
+          </div>
+          <Link
+            to="/calendar"
+            className="membership-btn-premium"
+            style={{ fontSize: '0.7rem', textDecoration: 'none' }}
+          >
+            Open Interactive Calendar →
+          </Link>
+        </div>
+
         {/* ── All Events Grid ─────────────────────────────────── */}
-        <div style={{ marginTop: '80px' }}>
+        <div style={{ marginTop: '56px' }}>
           <h2 style={{ fontFamily: 'Orbitron, sans-serif', fontSize: 'clamp(1.5rem, 3vw, 2.2rem)', fontWeight: 900, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#fff', marginBottom: '32px' }}>
             ALL <span style={{ color: '#38bdf8' }}>EVENTS</span>
           </h2>
@@ -858,6 +896,20 @@ export default function EventsPage() {
         onPrevEvent={prev}
         onNextEvent={next}
       />
+
+      <style>{`
+        @media (max-width: 720px) {
+          .events-showcase-media {
+            min-height: 300px !important;
+          }
+          .events-showcase-info {
+            padding: 24px 18px !important;
+            min-height: auto !important;
+            border-left: none !important;
+            border-top: 1px solid rgba(56,189,248,0.12);
+          }
+        }
+      `}</style>
     </main>
   );
 }

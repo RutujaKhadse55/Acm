@@ -7,6 +7,7 @@ import Gallery from '../components/Gallery';
 import JoinCommittee from '../components/JoinCommittee';
 import Viralsection from '../components/Viralsection';
 import InsightsPreview from '../components/InsightsPreview';
+import ReachUsMap from '../components/ReachUsMap';
 
 export default function HomePage() {
   const location = useLocation();
@@ -30,6 +31,7 @@ export default function HomePage() {
       <InsightsPreview />
       <Gallery />
       <JoinCommittee />
+      <ReachUsMap />
     </main>
   );
 }

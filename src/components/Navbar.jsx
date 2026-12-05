@@ -1,20 +1,32 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
+import { ChevronDown, CalendarDays, GraduationCap, Users, Bot, Info } from "lucide-react";
 
 const NAV_LINKS = [
   { label: "Home", to: "/" },
   { label: "Events", to: "/events" },
   { label: "Achievements", to: "/achievements" },
   { label: "Insights", to: "/insights" },
+  { label: "Blogs", to: "/blogs" },
   { label: "Team", to: "/team" },
-  { label: "About", to: "/#about" },
+];
+
+const MORE_LINKS = [
+  { label: "Calendar", desc: "Academic Year 2026–2027", to: "/calendar", icon: CalendarDays },
+  { label: "Winter & Summer Schools", desc: "2026 ACM India Scholars", to: "/schools", icon: GraduationCap },
+  { label: "Alumni", desc: "Where Our Alumni Are Today", to: "/alumni", icon: Users },
+  { label: "ACM Chatbot", desc: "Ask Anything About RSCOE ACM", to: "/chatbot", icon: Bot },
+  { label: "About ACM", desc: "Chapter Mission & History", to: "/#about", icon: Info },
 ];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
+  const [mobileMoreOpen, setMobileMoreOpen] = useState(false);
   const [logoError, setLogoError] = useState(false);
+  const moreRef = useRef(null);
 
   const location = useLocation();
 
@@ -28,7 +40,19 @@ export default function Navbar() {
 
   useEffect(() => {
     setMenuOpen(false);
+    setMoreOpen(false);
+    setMobileMoreOpen(false);
   }, [location]);
+
+  useEffect(() => {
+    const handleOutside = (e) => {
+      if (moreRef.current && !moreRef.current.contains(e.target)) {
+        setMoreOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleOutside);
+    return () => document.removeEventListener("mousedown", handleOutside);
+  }, []);
 
   const handleHashLink = (e, to) => {
     if (to.startsWith("/#") && location.pathname === "/") {
@@ -74,6 +98,7 @@ export default function Navbar() {
       }}
     >
       <div
+        className="nav-inner"
         style={{
           maxWidth: "1280px",
           margin: "0 auto",
@@ -160,6 +185,66 @@ export default function Navbar() {
               </li>
             );
           })}
+
+          {/* More Dropdown */}
+          <li ref={moreRef} style={{ position: "relative" }}>
+            <button
+              type="button"
+              onClick={() => setMoreOpen((v) => !v)}
+              aria-expanded={moreOpen}
+              aria-haspopup="menu"
+              className={`nav-link nav-more-btn ${
+                MORE_LINKS.some((m) => isActiveLink(m)) ? "active" : ""
+              }`}
+            >
+              <span>More</span>
+              <ChevronDown
+                size={13}
+                style={{
+                  transform: moreOpen ? "rotate(180deg)" : "rotate(0deg)",
+                  transition: "transform 0.2s ease",
+                }}
+              />
+            </button>
+
+            <AnimatePresence>
+              {moreOpen && (
+                <motion.div
+                  role="menu"
+                  initial={{ opacity: 0, y: 10, scale: 0.97 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: 8, scale: 0.97 }}
+                  transition={{ duration: 0.18 }}
+                  className="nav-more-menu"
+                >
+                  {MORE_LINKS.map((item) => {
+                    const Icon = item.icon;
+                    const active = isActiveLink(item);
+                    return (
+                      <Link
+                        key={item.label}
+                        to={item.to}
+                        role="menuitem"
+                        onClick={(e) => {
+                          handleHashLink(e, item.to);
+                          setMoreOpen(false);
+                        }}
+                        className={`nav-more-item ${active ? "is-active" : ""}`}
+                      >
+                        <div className="nav-more-icon">
+                          <Icon size={15} />
+                        </div>
+                        <div>
+                          <div className="nav-more-title">{item.label}</div>
+                          <div className="nav-more-desc">{item.desc}</div>
+                        </div>
+                      </Link>
+                    );
+                  })}
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </li>
         </ul>
 
         {/* Right side: Join CTA + Hamburger */}
@@ -193,8 +278,10 @@ export default function Navbar() {
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25 }}
             style={{
-              overflow: "hidden",
+              overflowY: "auto",
+              maxHeight: "calc(100dvh - 72px)",
               background: "#050b18",
+              borderBottom: "1px solid rgba(56,189,248,0.18)",
             }}
           >
             <ul className="mobile-menu">
@@ -214,6 +301,51 @@ export default function Navbar() {
                   </li>
                 );
               })}
+
+              {/* Mobile More Accordion */}
+              <li>
+                <button
+                  type="button"
+                  onClick={() => setMobileMoreOpen((v) => !v)}
+                  className="mobile-link"
+                  style={{
+                    width: "100%",
+                    background: "none",
+                    borderTop: "none",
+                    borderLeft: "none",
+                    borderRight: "none",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    cursor: "pointer",
+                  }}
+                >
+                  <span>More</span>
+                  <ChevronDown
+                    size={15}
+                    style={{
+                      transform: mobileMoreOpen ? "rotate(180deg)" : "rotate(0deg)",
+                      transition: "transform 0.2s ease",
+                    }}
+                  />
+                </button>
+                {mobileMoreOpen && (
+                  <div style={{ paddingLeft: "14px", display: "flex", flexDirection: "column" }}>
+                    {MORE_LINKS.map((item) => (
+                      <Link
+                        key={item.label}
+                        to={item.to}
+                        onClick={(e) => handleHashLink(e, item.to)}
+                        className={`mobile-link ${isActiveLink(item) ? "active" : ""}`}
+                        style={{ fontSize: "0.7rem", padding: "11px 0" }}
+                      >
+                        {item.label}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </li>
+
               <li style={{ paddingTop: "12px" }}>
                 <Link
                   to="/apply"
@@ -233,7 +365,7 @@ export default function Navbar() {
 
 .nav-desktop-links{
 display:flex;
-gap:36px;
+gap:26px;
 list-style:none;
 margin:0;
 padding:0;
@@ -318,6 +450,82 @@ width:100%;
 
 }
 
+.nav-more-btn{
+background:none;
+border:none;
+cursor:pointer;
+display:inline-flex;
+align-items:center;
+gap:5px;
+}
+
+.nav-more-menu{
+position:absolute;
+top:calc(100% + 14px);
+right:0;
+width:270px;
+padding:10px;
+border-radius:16px;
+background:rgba(255,255,255,0.97);
+border:1px solid rgba(56,189,248,0.4);
+box-shadow:0 22px 50px rgba(3,7,18,0.6), 0 0 24px rgba(56,189,248,0.2);
+display:flex;
+flex-direction:column;
+gap:4px;
+z-index:1200;
+}
+
+.nav-more-item{
+display:flex;
+align-items:center;
+gap:11px;
+padding:10px 12px;
+border-radius:12px;
+text-decoration:none;
+color:#0f172a;
+transition:all 0.2s ease;
+}
+
+.nav-more-item:hover,
+.nav-more-item.is-active{
+background:#e0f2fe;
+}
+
+.nav-more-icon{
+width:32px;
+height:32px;
+border-radius:9px;
+background:#f1f5f9;
+border:1px solid #cbd5e1;
+color:#0284c7;
+display:flex;
+align-items:center;
+justify-content:center;
+flex-shrink:0;
+}
+
+.nav-more-item:hover .nav-more-icon,
+.nav-more-item.is-active .nav-more-icon{
+background:#0284c7;
+border-color:#0284c7;
+color:#ffffff;
+}
+
+.nav-more-title{
+font-family:Orbitron,sans-serif;
+font-size:0.68rem;
+font-weight:800;
+letter-spacing:0.06em;
+color:#0f172a;
+}
+
+.nav-more-desc{
+font-family:Inter,sans-serif;
+font-size:0.68rem;
+color:#475569;
+margin-top:2px;
+}
+
 .mobile-menu{
 
 display:flex;
@@ -397,6 +605,11 @@ border-radius:99px;
 }
 
 @media(max-width:767px){
+
+.nav-inner{
+padding:0 16px !important;
+height:64px !important;
+}
 
 .nav-desktop-links{
 

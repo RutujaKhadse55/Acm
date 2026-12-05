@@ -9,7 +9,7 @@ import { useTilt } from '../hooks/useTilt';
    ============================================================ */
 
 const hodCoordinator = {
-  name: 'Dr. Seemah Kedar',
+  name: 'Dr. Seema Kedar',
   role: 'Head of Department (HOD)',
   department: 'Department of Computer Engineering',
   image: '/Images/team/seemah.jpeg',
@@ -562,7 +562,11 @@ export default function TeamPage() {
         .faculty-spotlight__ring{position:absolute;inset:-10px;border-radius:999px;border:1px solid rgba(56,189,248,0.4);box-shadow:0 0 30px rgba(56,189,248,0.25);animation:ringPulse 3.2s ease-in-out infinite;}
         @keyframes ringPulse{0%,100%{opacity:0.5;transform:scale(1);}50%{opacity:1;transform:scale(1.04);}}
         .faculty-spotlight__photo{border-radius:999px;border:1px solid rgba(56,189,248,0.3);box-shadow:0 0 28px rgba(56,189,248,0.18);}
-        .faculty-spotlight__meta{text-align:left;min-width:280px;max-width:480px;}
+        .faculty-spotlight__meta{text-align:left;min-width:0;max-width:480px;flex:1 1 260px;}
+        @media (max-width:640px){
+          .faculty-spotlight__card{padding:22px 16px;}
+          .faculty-spotlight__meta{text-align:center;}
+        }
         .faculty-spotlight__name{font-family:'Orbitron',sans-serif;font-weight:900;color:#fff;letter-spacing:0.06em;font-size:1.4rem;}
         .faculty-spotlight__role{margin-top:8px;color:rgba(56,189,248,0.95);font-family:'Inter',sans-serif;font-weight:800;font-size:1rem;}
         .faculty-spotlight__dept{margin-top:6px;color:rgba(255,255,255,0.65);font-family:'Inter',sans-serif;font-weight:600;font-size:0.92rem;}
