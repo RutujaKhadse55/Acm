@@ -9,9 +9,9 @@ export const ACHIEVEMENTS_DATA = [
     college: 'NMIET Talegaon',
     duration: '48 Hours',
     project: 'Rapid Innovation Challenge',
-    members: ['Shikha'],
+    members: ['Shikha Singh '],
     description:
-      'Shikha secured First Prize at the prestigious 48-Hour Innovators Hackathon 2026 conducted at NMIET Talegaon in collaboration with T-Hub. The hackathon challenged participants to solve real-world problems through rapid innovation, teamwork, and technical excellence over an intensive 48-hour development cycle. Winning this competition reflects outstanding creativity, problem-solving skills, and dedication.',
+      'Shikha secured 1st Prize at the 48-Hour Innovators Hackathon 2026 at NMIET Talegaon (with T-Hub), solving real-world problems through rapid innovation and technical excellence.',
     tags: ['Hackathon', 'Winner', 'Innovation', 'T-Hub'],
     gradient: 'linear-gradient(135deg, rgba(251,191,36,0.12), rgba(245,158,11,0.05))',
     borderColor: 'rgba(251,191,36,0.3)',
@@ -30,7 +30,7 @@ export const ACHIEVEMENTS_DATA = [
     project: 'INDIAPRENEUR',
     members: ['Harshal Borse', 'Harshal Mahajan', 'Kunal P Patil'],
     description:
-      'Team INDIAPRENEUR secured Second Prize at the Versanix Hackathon hosted by VIIT. In addition to this accomplishment, the team earned a direct internship opportunity from the organizing company. Harshal Borse, Harshal Mahajan, and Kunal P Patil are multiple Hackathon Finalists demonstrating consistency and technical excellence.',
+      'Team INDIAPRENEUR won 2nd Prize at the Versanix Hackathon (VIIT) and earned a direct internship opportunity from the organizing company.',
     tags: ['Hackathon', '2nd Prize', 'VIIT', 'Internship'],
     highlight: '🎯 Direct Internship Opportunity from Versanix',
     gradient: 'linear-gradient(135deg, rgba(148,163,184,0.12), rgba(100,116,139,0.05))',
@@ -50,7 +50,7 @@ export const ACHIEVEMENTS_DATA = [
     project: 'INDIAPRENEUR',
     members: ['Harshal Borse', 'Bhim Rathod', 'Harshal Mahajan', 'Kunal P Patil'],
     description:
-      'Team INDIAPRENEUR secured First Prize at the prestigious GEN-AI Hackathon 2026. Their innovative AI solution impressed judges through technical excellence, teamwork, and practical impact. Harshal Borse, Harshal Mahajan, and Kunal P Patil are recognized as multiple-time Hackathon Finalists, showcasing exceptional consistency across national-level hackathons.',
+      'Team INDIAPRENEUR secured 1st Prize at the GEN-AI Hackathon 2026 with an innovative AI solution recognized for technical excellence and practical impact.',
     tags: ['Artificial Intelligence', 'Hackathon', 'Winner', 'Innovation'],
     highlight: '🌟 Multiple-time National Hackathon Champions',
     gradient: 'linear-gradient(135deg, rgba(251,191,36,0.14), rgba(168,85,247,0.07))',
@@ -70,7 +70,7 @@ export const ACHIEVEMENTS_DATA = [
     project: 'RescueNet',
     members: ['Snehal Kalkote'],
     description:
-      'Developed RescueNet, a disaster response web application during the Google Gen AI Hackathon, where our team won 2nd Place. We used Google AI Studio for prompt-assisted development, along with Gemini API, Google Vision API, and Google Maps to build an AI-powered emergency assistance platform with SOS alerts, live location sharing, and disaster image analysis.',
+      'Built RescueNet, an AI disaster-response web app that won 2nd Place at the Google Gen AI Hackathon, featuring SOS alerts, live location sharing, and disaster image analysis via Gemini, Vision, and Maps APIs.',
     tags: ['Artificial Intelligence', 'Hackathon', '2nd Prize', 'Innovation'],
     highlight: '🌟 Multiple-time National Hackathon Champions',
     gradient: 'linear-gradient(135deg, rgba(251,191,36,0.14), rgba(168,85,247,0.07))',
@@ -90,7 +90,7 @@ export const ACHIEVEMENTS_DATA = [
     project: 'Share Cycle',
     members: ['Vivek Dalimbkar'],
     description:
-      'ShareCycle is a Google-powered, AI-driven peer-to-peer rental platform designed to create a sustainable, community-focused circular economy. It enables individuals to monetize their underutilized possessions by renting them out to trusted members of their local community, reducing waste and creating supplemental income.',
+      'ShareCycle is an AI-driven peer-to-peer rental platform powered by Google technologies, enabling communities to rent underutilized items, reduce waste, and earn supplemental income.',
     tags: ['Artificial Intelligence', 'Hackathon', '2nd Prize', 'Innovation'],
     gradient: 'linear-gradient(135deg, rgba(251,191,36,0.14), rgba(168,85,247,0.07))',
     borderColor: 'rgba(251,191,36,0.35)',
@@ -109,7 +109,7 @@ export const ACHIEVEMENTS_DATA = [
     project: 'Team HerRhythm',
     members: ['Rutuja Khadse', 'Sanika Dange', 'Snehal Kalkote', 'Pooja Aadmane'],
     description:
-      'Team HerRhythm secured 1st Place at She Solves 3.0, organized by Pimpri Chinchwad College of Engineering (PCCOE), Nigdi, Pune, winning a cash prize of ₹8,000. Rutuja Khadse, Sanika Dange, Snehal Kalkote, and Pooja Aadmane showcased remarkable innovation, teamwork, and dedication.',
+      'Team HerRhythm won 1st Place and a ₹8,000 cash prize at She Solves 3.0, organized by PCCOE, Nigdi, Pune.',
     tags: ['Hackathon', 'Winner', 'PCCOE', 'Innovation'],
     highlight: '🏆 1st Place with Cash Prize of ₹8,000',
     gradient: 'linear-gradient(135deg, rgba(251,191,36,0.12), rgba(245,158,11,0.05))',
@@ -129,7 +129,7 @@ export const ACHIEVEMENTS_DATA = [
     project: 'Webscape Competition',
     members: ['Balwant Baswade'],
     description:
-      "ACM Chapter Web Team member Balwant Baswade secured 3rd Prize in the Webscape Competition at MindSpark'26 hosted by COEP Technological University, earning a cash prize of ₹4,000 through creativity, technical skill, and dedication.",
+      "Balwant Baswade (ACM Web Team) won 3rd Prize and ₹4,000 in the Webscape Competition at MindSpark'26 hosted by COEP Technological University.",
     tags: ['Web Development', '3rd Prize', "MindSpark'26", 'COEP'],
     highlight: "💰 Cash Prize of ₹4,000 at COEP MindSpark'26",
     gradient: 'linear-gradient(135deg, rgba(251,146,60,0.12), rgba(249,115,22,0.05))',
@@ -149,7 +149,7 @@ export const ACHIEVEMENTS_DATA = [
     project: 'Team SYNAPSE',
     members: ['Yash Pakhale', 'Adesh Singh', 'Ayush Shelar', 'Shraddha Khapale'],
     description:
-      "Representing ACM RSCOE, Team SYNAPSE secured 2nd Place at GENESIS 2026, a state-level hackathon hosted by JSPM's RSCOE featuring intense coding challenges and real-world problem solving across 3 competitive rounds.",
+      "Team SYNAPSE (ACM RSCOE) won 2nd Place at GENESIS 2026, a state-level hackathon at JSPM's RSCOE spanning 3 competitive rounds.",
     tags: ['Hackathon', '2nd Place', 'GENESIS 2026', 'State Level'],
     highlight: '🚀 State-Level Hackathon Runners-Up Across 3 Rounds',
     gradient: 'linear-gradient(135deg, rgba(148,163,184,0.12), rgba(56,189,248,0.06))',
@@ -169,7 +169,7 @@ export const ACHIEVEMENTS_DATA = [
     project: 'Team DOMINATOR',
     members: ['Yuvraj Kadam', 'Nimisha Joshi', 'Dhruv Patil', 'Khushi Patil'],
     description:
-      'Team DOMINATOR secured Second Rank at CraftVerse 2.0, a National-Level Hackathon organized by the Department of Computer Engineering, Pimpri Chinchwad College of Engineering (PCCOE), Ravet, Pune, reflecting remarkable innovation, teamwork, and perseverance.',
+      'Team DOMINATOR secured 2nd Rank at CraftVerse 2.0, a National-Level Hackathon organized by the Dept. of Computer Engineering, PCCOE, Ravet, Pune.',
     tags: ['Hackathon', '2nd Rank', 'National Level', 'PCCOE'],
     highlight: '🏆 ₹15,000 Prize at National-Level CraftVerse 2.0',
     gradient: 'linear-gradient(135deg, rgba(148,163,184,0.12), rgba(56,189,248,0.06))',
@@ -190,9 +190,9 @@ export const ACHIEVEMENTS_DATA = [
     college: 'Data Axel',
     duration: 'Insight Track',
     project: 'Insight Track',
-    members: ['Harshal Borse', 'Team'],
+    members: ['Harshal Borse', 'Kunal Patil', 'Harshal Mahajan'],
     description:
-      'Harshal Borse (Third Year Computer Engineering) along with his team secured Second Prize in the Insight Track at the Logic Loop Hackathon organized by Data Axel, showcasing strong analytical innovation and collaborative execution.',
+      'Harshal Borse (TY Computer Engineering) and his team won 2nd Prize in the Insight Track at the Logic Loop Hackathon organized by Data Axel.',
     tags: ['Hackathon', '2nd Prize', 'Insight Track', 'Data Axel'],
     highlight: '✨ 2nd Prize — Insight Track by Data Axel',
     gradient: 'linear-gradient(135deg, rgba(148,163,184,0.12), rgba(100,116,139,0.05))',
@@ -214,9 +214,9 @@ export const ACHIEVEMENTS_DATA = [
     college: 'Bharati Vidyapeeth',
     duration: 'Hackathon',
     project: 'Team INDIAPRENEUR',
-    members: ['Harshal Borse', 'Bhim Rathod'],
+    members: ['Harshal Borse', 'Bhim Rathod', 'Harshal Mahajan', 'Kunal Patil'],
     description:
-      'Team INDIAPRENEUR — Harshal Borse (TY Computer Engineering) and Bhim Rathod (Final Year Computer Engineering), along with their team — secured Second Prize at the Global SDG + AI Hackathon 2026 organized by the Department of CSE and ACM Student Chapter, Bharati Vidyapeeth.',
+      'Team INDIAPRENEUR — Harshal Borse, Bhim Rathod, and team — won 2nd Prize at the Global SDG + AI Hackathon 2026 organized by Dept. of CSE & ACM Student Chapter, Bharati Vidyapeeth.',
     tags: ['Team INDIAPRENEUR', 'AI', 'SDG', '2nd Prize'],
     highlight: '🥈 2nd Prize — Team INDIAPRENEUR for Sustainable AI Innovation',
     gradient: 'linear-gradient(135deg, rgba(148,163,184,0.14), rgba(56,189,248,0.06))',
@@ -239,7 +239,7 @@ export const ACHIEVEMENTS_DATA = [
     project: 'Team DOMINATOR',
     members: ['Yuvraj Kadam', 'Nimisha Joshi', 'Dhruv Patil', 'Khushi Patil'],
     description:
-      'Team DOMINATOR secured First Rank in the SDG AI Hackathon 2026, organized by the ACM Student Chapter, Department of Computer Engineering, Bharati Vidyapeeth (Deemed to be University), College of Engineering, Pune, in collaboration with the CSE Student Association.',
+      'Team DOMINATOR won 1st Rank in the SDG AI Hackathon 2026, organized by the ACM Student Chapter & CSE Student Association at Bharati Vidyapeeth COE, Pune.',
     tags: ['Artificial Intelligence', 'SDG', 'Winner', 'Hackathon'],
     highlight: '🏆 1st Rank Champions — Team DOMINATOR',
     gradient: 'linear-gradient(135deg, rgba(251,191,36,0.14), rgba(168,85,247,0.07))',

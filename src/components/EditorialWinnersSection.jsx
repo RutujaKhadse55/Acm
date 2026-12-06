@@ -31,87 +31,87 @@ function getBadgeToneClass(badge) {
 }
 
 function WinnerEditorialCard({ achievement, index, onSpotlight }) {
-  const [photoIdx, setPhotoIdx] = useState(0);
   const images =
     achievement.images && achievement.images.length > 0 ? achievement.images : ['/Images/award1.jpg'];
-  const activeSrc = images[photoIdx] || images[0];
-  const rank = getRankDisplay(achievement.badge);
 
   return (
     <motion.article
       className="ew-card"
+      style={{
+        background: achievement.gradient || '#0d1424',
+        borderColor: achievement.borderColor || 'rgba(56, 189, 248, 0.2)',
+      }}
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-40px' }}
       transition={{ duration: 0.5, delay: Math.min(index * 0.04, 0.24) }}
     >
-      {/* Micro-header */}
+      {/* Top Row: Badge + Date */}
       <div className="ew-card-micro">
         <span className={`ew-card-micro-badge ${getBadgeToneClass(achievement.badge)}`}>
           {achievement.badge}
         </span>
-        <span className="ew-card-micro-college">{achievement.college}</span>
-        <span>{achievement.date}</span>
+        <span className="ew-card-date">📅 {achievement.date}</span>
       </div>
 
-      {/* Centered Editorial Copy */}
+      {/* Medal / Trophy Emoji */}
+      <div className="ew-card-emoji" aria-hidden="true">
+        {achievement.emoji || '🏆'}
+      </div>
+
+      {/* Side-by-side Photo Gallery */}
+      <div
+        className={`ew-card-gallery ${images.length === 1 ? 'is-single' : ''}`}
+        onClick={() => onSpotlight(index)}
+        title="Click to play this win in the top showcase"
+      >
+        {images.slice(0, 2).map((src, idx) => (
+          <div key={idx} className="ew-card-thumb">
+            <img
+              src={encodeURI(src)}
+              alt={`${achievement.title} — photo ${idx + 1}`}
+              loading="lazy"
+            />
+          </div>
+        ))}
+      </div>
+
+      {/* Left-aligned Details */}
       <div className="ew-card-body">
-        <p className="ew-card-project">
-          {achievement.project} • {achievement.duration}
-        </p>
         <h3 className="ew-card-title">{achievement.title}</h3>
+
+        <div className="ew-card-meta-pills">
+          <span className="ew-meta-pill">🏛️ {achievement.college}</span>
+          <span className="ew-meta-pill">⏱️ {achievement.duration}</span>
+        </div>
+
+        <div className="ew-card-section">
+          <span className="ew-card-label">PROJECT</span>
+          <p className="ew-card-project">{achievement.project}</p>
+        </div>
+
+        <div className="ew-card-section">
+          <span className="ew-card-label">TEAM MEMBERS</span>
+          <div className="ew-card-members">
+            {achievement.members.map((member) => (
+              <span key={member} className="ew-member-pill">
+                {member}
+              </span>
+            ))}
+          </div>
+        </div>
+
         <p className="ew-card-desc">{achievement.description}</p>
 
-        {achievement.highlight && (
-          <div className="ew-card-highlight">{achievement.highlight}</div>
+        {achievement.tags && achievement.tags.length > 0 && (
+          <div className="ew-card-tags">
+            {achievement.tags.map((tag) => (
+              <span key={tag} className="ew-tag-pill">
+                #{tag}
+              </span>
+            ))}
+          </div>
         )}
-
-        <div className="ew-card-members">
-          {achievement.members.map((member) => (
-            <span key={member} className="ew-member-pill">
-              {member}
-            </span>
-          ))}
-        </div>
-      </div>
-
-      {/* Bottom Split: 1ST / 2ND / 3RD + Crisp Photo */}
-      <div className="ew-card-split">
-        <div className="ew-card-rank-wrap" aria-hidden="true">
-          <span className="ew-card-rank-num">{rank.main}</span>
-          <span className="ew-card-rank-tag">{rank.sub}</span>
-        </div>
-
-        <div className="ew-card-photo-box">
-          <img
-            src={encodeURI(activeSrc)}
-            alt={`${achievement.title} — photo ${photoIdx + 1}`}
-            loading="lazy"
-          />
-          <button
-            type="button"
-            className="ew-spotlight-link"
-            onClick={() => onSpotlight(index)}
-            title="Play this win in the top showcase"
-          >
-            Showcase ↑
-          </button>
-          {images.length > 1 && (
-            <div className="ew-photo-switcher" role="group" aria-label="Switch winner photo">
-              {images.map((_, idx) => (
-                <button
-                  key={idx}
-                  type="button"
-                  className={`ew-photo-dot ${idx === photoIdx ? 'is-active' : ''}`}
-                  onClick={() => setPhotoIdx(idx)}
-                  aria-label={`View photo ${idx + 1}`}
-                >
-                  0{idx + 1}
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
       </div>
     </motion.article>
   );
