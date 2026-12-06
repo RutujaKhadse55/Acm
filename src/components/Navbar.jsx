@@ -604,39 +604,33 @@ border-radius:99px;
 
 }
 
-@media(max-width:767px){
+@media(max-width:900px){
 
 .nav-inner{
+display:flex !important;
+justify-content:space-between !important;
 padding:0 16px !important;
 height:64px !important;
 }
 
 .nav-desktop-links{
-
 display:none;
-
 }
 
 .nav-hamburger{
-
 display:flex;
-
 }
 
-.nav-join-btn{
-
+.nav-inner .nav-join-btn{
 display:none;
-
 }
 
 }
 
-@media(min-width:768px){
+@media(min-width:901px){
 
 .nav-hamburger{
-
 display:none;
-
 }
 
 }
@@ -660,6 +654,12 @@ transition:all 0.3s ease;
 white-space:nowrap;
 backdrop-filter:blur(8px);
 -webkit-backdrop-filter:blur(8px);
+}
+
+@media(max-width:900px){
+.nav-inner .nav-join-btn{
+display:none;
+}
 }
 
 .nav-join-btn:hover{

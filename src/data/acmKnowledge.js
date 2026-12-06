@@ -196,11 +196,12 @@ const KNOWLEDGE_ENTRIES = [
     },
     reply: () => ({
       text:
-        "6 ACM RSCOE students were selected for the 2026 ACM India Winter & Summer Schools:\n\n" +
+        "7 ACM RSCOE students were selected for the 2026 ACM India Winter & Summer Schools:\n\n" +
         "❄️ Winter School 2026:\n" +
         "• Shikha Singh — AI-Infused Software Engineering: Research and Practice (Women Only)\n" +
         "• Harshal Borse — Agentic AI: Data, Memory, and Systems for Autonomous AI (Members Only)\n" +
-        "• Shreyash Magar — Trustworthy Scientific Machine Learning\n\n" +
+        "• Shreyash Magar — Trustworthy Scientific Machine Learning\n" +
+        "• Vivek Dalimbkar — Agentic AI: Data, Memory, and Systems for Autonomous AI (Members Only)\n\n" +
         "☀️ Summer School 2026:\n" +
         "• Rutuja Khadse — Systems for M (Women Only)\n" +
         "• Yuvraj Kadam — Natural Language Models for Language Technology Development\n" +

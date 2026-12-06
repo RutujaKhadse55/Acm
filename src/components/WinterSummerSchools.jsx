@@ -30,6 +30,15 @@ const WINTER_SCHOOL_2026 = [
     image: '/Images/team/shreyashmagar.jpeg',
     role: 'Team Head • ACM RSCOE',
   },
+  {
+    name: 'Vivek Dalimbkar',
+    school: 'Agentic AI: Data, Memory, and Systems for Autonomous AI (Members Only)',
+    year: '2026',
+    program: 'ACM India Winter School',
+    tag: 'Members Only Track',
+    image: '/Images/team/vivek.jpeg',
+    role: 'Treasurer • ACM RSCOE',
+  },
 ];
 
 const SUMMER_SCHOOL_2026 = [
@@ -268,15 +277,15 @@ export default function WinterSummerSchools() {
           </h2>
 
           <p style={{ color: 'rgba(255,255,255,0.58)', fontFamily: 'Inter, sans-serif', fontSize: '0.92rem', maxWidth: '680px', margin: '0 auto 28px', lineHeight: 1.75 }}>
-            Six ACM RSCOE scholars were competitively selected across India for the prestigious 2026 ACM India Winter and Summer Schools — representing our chapter on national research stages.
+            Seven ACM RSCOE scholars were competitively selected across India for the prestigious 2026 ACM India Winter and Summer Schools — representing our chapter on national research stages.
           </p>
 
           {/* Filter pills */}
           <div style={{ display: 'inline-flex', flexWrap: 'wrap', justifyContent: 'center', gap: '10px' }}>
             {[
-              { id: 'all', label: 'All Selections (6)' },
-              { id: 'winter', label: 'Winter School 2026 (3)' },
-              { id: 'summer', label: 'Summer School 2026 (3)' },
+              { id: 'all', label: `All Selections (${WINTER_SCHOOL_2026.length + SUMMER_SCHOOL_2026.length})` },
+              { id: 'winter', label: `Winter School 2026 (${WINTER_SCHOOL_2026.length})` },
+              { id: 'summer', label: `Summer School 2026 (${SUMMER_SCHOOL_2026.length})` },
             ].map((tab) => {
               const active = season === tab.id;
               return (
