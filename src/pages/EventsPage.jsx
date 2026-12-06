@@ -616,8 +616,7 @@ export default function EventsPage() {
       style={{
         minHeight: '100vh',
         paddingTop: '80px',
-        background: '#080e1c',
-        overflowX: 'clip',
+        background: 'linear-gradient(180deg, #030712 0%, #060d1f 100%)',
       }}
       aria-label="Events page"
     >
@@ -639,17 +638,16 @@ export default function EventsPage() {
       {/* ── Showcase ─────────────────────────────────────────── */}
       <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '0 24px 80px' }}>
 
-        {/* Main showcase card (solid high-contrast editorial frame, no glass blur) */}
+        {/* Main showcase card */}
         <div
           className="events-showcase-card"
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
-            borderRadius: '20px',
+            borderRadius: '16px',
             overflow: 'hidden',
-            border: '1px solid rgba(56,189,248,0.22)',
-            background: '#0d1424',
-            boxShadow: '0 26px 64px -20px rgba(0, 0, 0, 0.7)',
+            border: '1px solid rgba(56,189,248,0.14)',
+            background: 'rgba(255,255,255,0.02)',
           }}
         >
           {/* LEFT: Image Area */}
@@ -815,12 +813,12 @@ export default function EventsPage() {
         {/* ── Academic Calendar 2026–2027 Banner ──────────────── */}
         <div
           style={{
-            marginTop: '48px',
+            marginTop: '56px',
             padding: '24px 28px',
             borderRadius: '18px',
-            background: '#f4f4f1',
+            background: 'rgba(255, 255, 255, 0.96)',
             color: '#0f172a',
-            border: '1px solid rgba(15,23,42,0.12)',
+            border: '1px solid rgba(56,189,248,0.38)',
             display: 'flex',
             flexWrap: 'wrap',
             alignItems: 'center',
@@ -844,78 +842,42 @@ export default function EventsPage() {
             Open Interactive Calendar →
           </Link>
         </div>
-      </div>
 
-      {/* ── All Events Grid (Clean Off-White Editorial Style — No Glass Effect) ── */}
-      <section
-        id="all-events"
-        aria-label="All ACM RSCOE Events"
-        style={{ background: '#f4f4f1', color: '#0f172a', padding: '72px 0 96px' }}
-      >
-        <div style={{ maxWidth: '1240px', margin: '0 auto', padding: '0 24px' }}>
-          <div style={{ textAlign: 'center', marginBottom: '44px' }}>
-            <p style={{ color: '#0284c7', fontSize: '0.7rem', letterSpacing: '0.28em', textTransform: 'uppercase', fontWeight: 800, marginBottom: '8px', fontFamily: 'Inter, sans-serif' }}>
-              Complete Chapter Archive • Click Any Card for Details
-            </p>
-            <h2 style={{ fontFamily: 'Orbitron, sans-serif', fontSize: 'clamp(1.7rem, 3.4vw, 2.6rem)', fontWeight: 900, letterSpacing: '0.06em', textTransform: 'uppercase', color: '#0f172a', margin: 0 }}>
-              ALL <span style={{ color: '#0284c7' }}>EVENTS</span>
-            </h2>
-          </div>
+        {/* ── All Events Grid ─────────────────────────────────── */}
+        <div style={{ marginTop: '56px' }}>
+          <h2 style={{ fontFamily: 'Orbitron, sans-serif', fontSize: 'clamp(1.5rem, 3vw, 2.2rem)', fontWeight: 900, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#fff', marginBottom: '32px' }}>
+            ALL <span style={{ color: '#38bdf8' }}>EVENTS</span>
+          </h2>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 250px), 1fr))', gap: '22px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: '20px' }}>
             {EVENTS.map((ev, i) => (
               <article
                 key={ev.id}
-                onClick={() => {
-                  goTo(i);
-                  setDetailsOpen(true);
-                }}
+                className="glass-card hover-glow"
+                onClick={() => goTo(i)}
                 tabIndex={0}
                 role="button"
-                aria-label={`View event: ${ev.title}`}
-                onKeyDown={e => {
-                  if (e.key === 'Enter') {
-                    goTo(i);
-                    setDetailsOpen(true);
-                  }
-                }}
-                className="events-editorial-card"
+                aria-label={`Switch to event: ${ev.title}`}
+                onKeyDown={e => { if (e.key === 'Enter') goTo(i); }}
                 style={{
                   cursor: 'pointer',
                   overflow: 'hidden',
-                  borderRadius: '16px',
-                  background: '#ffffff',
-                  border: active === i ? '2px solid #0284c7' : '1px solid rgba(15,23,42,0.1)',
-                  boxShadow: '0 16px 36px -20px rgba(15, 23, 42, 0.25)',
-                  transition: 'transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease',
+                  transition: 'all 0.3s ease',
+                  outline: active === i ? '2px solid #38bdf8' : 'none',
                 }}
               >
-                <div style={{ position: 'relative', height: '160px', overflow: 'hidden', background: '#0f172a' }}>
+                <div style={{ position: 'relative', height: '144px', overflow: 'hidden' }}>
                   <CardImage src={ev.image} alt={ev.title} />
+                  <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(3,7,18,0.7), transparent)' }} />
                   <div style={{ position: 'absolute', top: '12px', left: '12px' }}>
-                    <span
-                      style={{
-                        display: 'inline-block',
-                        padding: '4px 10px',
-                        borderRadius: '999px',
-                        fontSize: '0.6rem',
-                        fontWeight: 800,
-                        letterSpacing: '0.14em',
-                        textTransform: 'uppercase',
-                        background: '#ffffff',
-                        color: '#0284c7',
-                        boxShadow: '0 4px 12px rgba(0,0,0,0.2)',
-                      }}
-                    >
-                      {ev.tag}
-                    </span>
+                    <TagBadge tag={ev.tag} />
                   </div>
                 </div>
-                <div style={{ padding: '18px' }}>
-                  <p style={{ color: '#0284c7', fontSize: '0.66rem', fontWeight: 800, letterSpacing: '0.16em', textTransform: 'uppercase', marginBottom: '6px', fontFamily: 'Inter, sans-serif' }}>
+                <div style={{ padding: '16px' }}>
+                  <p style={{ color: '#38bdf8', fontSize: '0.65rem', letterSpacing: '0.2em', textTransform: 'uppercase', marginBottom: '6px', fontFamily: 'Inter, sans-serif' }}>
                     {ev.date}
                   </p>
-                  <h3 style={{ fontFamily: 'Orbitron, sans-serif', fontSize: '0.9rem', fontWeight: 800, color: '#0f172a', lineHeight: 1.38, margin: 0 }}>
+                  <h3 style={{ fontFamily: 'Orbitron, sans-serif', fontSize: '0.85rem', fontWeight: 700, color: '#fff', lineHeight: 1.35 }}>
                     {ev.title}
                   </h3>
                 </div>
@@ -923,7 +885,7 @@ export default function EventsPage() {
             ))}
           </div>
         </div>
-      </section>
+      </div>
 
       <EventDetailsModal
         event={event}
@@ -936,11 +898,6 @@ export default function EventsPage() {
       />
 
       <style>{`
-        .events-editorial-card:hover {
-          transform: translateY(-4px);
-          box-shadow: 0 22px 44px -18px rgba(2, 132, 199, 0.35) !important;
-          border-color: #0284c7 !important;
-        }
         @media (max-width: 720px) {
           .events-showcase-media {
             min-height: 300px !important;

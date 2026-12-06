@@ -54,11 +54,10 @@ function GalleryImage({ src, alt }) {
         flexShrink: 0,
         width: '240px',
         height: '160px',
-        borderRadius: '14px',
+        borderRadius: '12px',
         overflow: 'hidden',
-        border: '1px solid rgba(15, 23, 42, 0.12)',
-        background: '#e2e8f0',
-        boxShadow: '0 14px 30px -16px rgba(15, 23, 42, 0.25)',
+        border: '1px solid rgba(56,189,248,0.1)',
+        background: 'rgba(56,189,248,0.04)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -66,14 +65,14 @@ function GalleryImage({ src, alt }) {
         cursor: 'pointer',
       }}
       onMouseEnter={e => {
-        e.currentTarget.style.boxShadow = '0 20px 36px -14px rgba(2,132,199,0.4)';
-        e.currentTarget.style.borderColor = '#0284c7';
+        e.currentTarget.style.boxShadow = '0 0 22px rgba(56,189,248,0.35)';
+        e.currentTarget.style.borderColor = 'rgba(56,189,248,0.5)';
         const img = e.currentTarget.querySelector('img');
         if (img) img.style.transform = 'scale(1.08)';
       }}
       onMouseLeave={e => {
-        e.currentTarget.style.boxShadow = '0 14px 30px -16px rgba(15, 23, 42, 0.25)';
-        e.currentTarget.style.borderColor = 'rgba(15, 23, 42, 0.12)';
+        e.currentTarget.style.boxShadow = 'none';
+        e.currentTarget.style.borderColor = 'rgba(56,189,248,0.1)';
         const img = e.currentTarget.querySelector('img');
         if (img) img.style.transform = 'scale(1)';
       }}
@@ -131,16 +130,16 @@ export default function Gallery() {
     <section
       id="gallery"
       aria-label="Gallery section"
-      style={{ position: 'relative', padding: '104px 0', overflow: 'hidden', background: '#f4f4f1', color: '#0f172a' }}
+      style={{ position: 'relative', padding: '96px 0', overflow: 'hidden' }}
     >
       {/* Heading */}
       <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '0 24px 56px' }}>
         <div style={{ textAlign: 'center' }}>
-          <p style={{ color: '#0284c7', fontSize: '0.7rem', letterSpacing: '0.32em', textTransform: 'uppercase', fontWeight: 800, marginBottom: '12px', fontFamily: 'Inter, sans-serif' }}>
+          <p style={{ color: '#38bdf8', fontSize: '0.7rem', letterSpacing: '0.35em', textTransform: 'uppercase', fontWeight: 600, marginBottom: '12px', fontFamily: 'Inter, sans-serif' }}>
             Moments We've Made
           </p>
-          <h2 style={{ fontFamily: 'Orbitron, sans-serif', fontSize: 'clamp(2rem, 4.5vw, 3.8rem)', fontWeight: 900, letterSpacing: '0.06em', textTransform: 'uppercase', color: '#0f172a' }}>
-            OUR <span style={{ color: '#0284c7' }}>GALLERY</span>
+          <h2 style={{ fontFamily: 'Orbitron, sans-serif', fontSize: 'clamp(2rem, 4vw, 3.5rem)', fontWeight: 900, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#fff' }}>
+            OUR <span style={{ color: '#38bdf8', textShadow: '0 0 20px rgba(56,189,248,0.5)' }}>GALLERY</span>
           </h2>
         </div>
       </div>

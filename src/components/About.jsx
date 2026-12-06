@@ -51,7 +51,7 @@ function AcmLogo() {
   const [hasError, setHasError] = useState(false);
   if (hasError) {
     return (
-      <span style={{ fontFamily: 'Orbitron, sans-serif', fontSize: '0.85rem', fontWeight: 800, color: '#8FB4FF' }}>
+      <span style={{ fontFamily: '"Fraunces", Georgia, serif', fontSize: '0.85rem', fontWeight: 700, color: '#8FB4FF' }}>
         ACM
       </span>
     );
@@ -351,9 +351,9 @@ export default function About() {
           transform: translateY(0);
         }
         .about-stat-chip__num {
-          font-family: "Orbitron", sans-serif;
-          font-size: 1.45rem;
-          font-weight: 900;
+          font-family: "Fraunces", Georgia, serif;
+          font-style: italic;
+          font-size: 1.5rem;
           color: #8FB4FF;
           line-height: 1;
         }

@@ -1,5 +1,5 @@
-import { useRef, useState } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { useState } from 'react';
+import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 
 const fadeUp = {
@@ -22,9 +22,7 @@ function AcmHeroLogo() {
       }}
     >
       {hasError ? (
-        <span style={{ fontFamily: 'Orbitron,sans-serif', fontSize: '1.8rem', fontWeight: 900, color: '#38bdf8', letterSpacing: '0.05em' }}>
-          ACM
-        </span>
+        <span style={{ fontFamily: 'Orbitron,sans-serif', fontSize: '1.8rem', fontWeight: 900, color: '#38bdf8', letterSpacing: '0.05em' }}>ACM</span>
       ) : (
         <img
           src="/Images/acmrscoelogo.png"
@@ -39,32 +37,21 @@ function AcmHeroLogo() {
 
 export default function Hero() {
   const [bgError, setBgError] = useState(false);
-  const sectionRef = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start start', 'end start'],
-  });
-
-  const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '18%']);
-  const bgScale = useTransform(scrollYProgress, [0, 1], [1.02, 1.14]);
 
   return (
     <section
       id="home"
-      ref={sectionRef}
       className="relative w-full flex items-center justify-center overflow-hidden"
       style={{ minHeight: '100vh', background: '#030712' }}
       aria-label="Hero section"
     >
-      {/* Background Image with scroll roll-up parallax */}
+      {/* Background Image */}
       {!bgError && (
-        <motion.div
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        <div
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat transition-opacity duration-700"
           style={{
             backgroundImage: "url('/Images/rscoe.jpg')",
             filter: 'brightness(1.14) contrast(1.04)',
-            y: bgY,
-            scale: bgScale,
           }}
           aria-hidden="true"
           onError={() => setBgError(true)}
@@ -92,7 +79,13 @@ export default function Hero() {
       {/* Content — centered */}
       <div className="relative z-10 flex flex-col items-center text-center px-6 pt-28 pb-20 w-full max-w-5xl mx-auto">
         {/* ACM Logo */}
-        <motion.div variants={fadeUp} initial="hidden" animate="visible" custom={0} className="mb-8">
+        <motion.div
+          variants={fadeUp}
+          initial="hidden"
+          animate="visible"
+          custom={0}
+          className="mb-8"
+        >
           <AcmHeroLogo />
         </motion.div>
 
@@ -110,7 +103,10 @@ export default function Hero() {
           }}
         >
           <span className="text-white">JSPM RSCOE </span>
-          <span className="text-[#38bdf8]" style={{ textShadow: '0 0 30px rgba(56,189,248,0.7)' }}>
+          <span
+            className="text-[#38bdf8]"
+            style={{ textShadow: '0 0 30px rgba(56,189,248,0.7)' }}
+          >
             ACM{' '}
           </span>
           <span className="text-white">STUDENT CHAPTER</span>
@@ -126,7 +122,7 @@ export default function Hero() {
         >
           <a
             href="#achievements"
-            onClick={(e) => {
+            onClick={e => {
               e.preventDefault();
               document.getElementById('achievements')?.scrollIntoView({ behavior: 'smooth' });
             }}
@@ -135,7 +131,11 @@ export default function Hero() {
           >
             Explore
           </a>
-          <Link to="/apply" className="membership-btn-premium" style={{ fontSize: '0.75rem', textDecoration: 'none' }}>
+          <Link
+            to="/apply"
+            className="membership-btn-premium"
+            style={{ fontSize: '0.75rem', textDecoration: 'none' }}
+          >
             Join ACM
           </Link>
         </motion.div>

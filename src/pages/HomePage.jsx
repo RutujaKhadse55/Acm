@@ -1,10 +1,12 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import Hero from '../components/Hero';
-import EditorialScrollShowcase from '../components/EditorialScrollShowcase';
+import Achievements from '../components/Achievements';
 import About from '../components/About';
 import Gallery from '../components/Gallery';
+import JoinCommittee from '../components/JoinCommittee';
 import Viralsection from '../components/Viralsection';
+import InsightsPreview from '../components/InsightsPreview';
 import ReachUsMap from '../components/ReachUsMap';
 
 export default function HomePage() {
@@ -23,10 +25,12 @@ export default function HomePage() {
   return (
     <main>
       <Hero />
-      <EditorialScrollShowcase />
+      <Achievements />
       <Viralsection />
       <About />
+      <InsightsPreview />
       <Gallery />
+      <JoinCommittee />
       <ReachUsMap />
     </main>
   );

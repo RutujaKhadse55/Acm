@@ -80,7 +80,7 @@ export default function InsightsPreview() {
     <section
       id="insights-preview"
       aria-label="Chapter thoughts and insights"
-      style={{ position: 'relative', padding: '96px 0', overflow: 'hidden' }}
+      style={{ position: 'relative', padding: '110px 0', overflow: 'hidden' }}
     >
       {/* Subtle circuit line tying into section rhythm */}
       <svg
@@ -230,26 +230,18 @@ export default function InsightsPreview() {
           gap: 14px;
           padding: 14px 16px;
           border-radius: 14px;
-          background: #0f172a;
-          border: 1px solid rgba(56, 189, 248, 0.16);
+          background: rgba(17, 21, 31, 0.45);
+          border: 1px solid rgba(59, 130, 246, 0.14);
           transition: all 0.25s ease;
         }
         .insight-tab:hover {
-          border-color: rgba(56, 189, 248, 0.5);
-          background: #162036;
+          border-color: rgba(125, 184, 255, 0.4);
+          background: rgba(17, 21, 31, 0.72);
         }
         .insight-tab.is-active {
-          background: #ffffff;
-          border-color: #ffffff;
-          box-shadow: 0 16px 36px -14px rgba(56, 189, 248, 0.45);
-        }
-        .insight-tab.is-active .insight-tab__code,
-        .insight-tab.is-active .insight-tab__pillar {
-          color: #0284c7;
-        }
-        .insight-tab.is-active .insight-tab__title {
-          color: #0f172a;
-          font-weight: 700;
+          background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(17, 21, 31, 0.85));
+          border-color: rgba(56, 189, 248, 0.55);
+          box-shadow: 0 12px 32px -14px rgba(56, 189, 248, 0.4);
         }
         .insight-tab__code {
           font-family: 'Orbitron', sans-serif;
@@ -283,10 +275,11 @@ export default function InsightsPreview() {
           position: relative;
           border-radius: 18px;
           overflow: hidden;
-          background: #ffffff;
-          border: 1px solid rgba(56, 189, 248, 0.35);
+          background: rgba(17, 21, 31, 0.65);
+          backdrop-filter: blur(16px);
+          -webkit-backdrop-filter: blur(16px);
+          border: 1px solid rgba(56, 189, 248, 0.22);
           box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.75);
-          color: #0f172a;
         }
         .insight-panel__trace {
           position: absolute;
@@ -316,7 +309,7 @@ export default function InsightsPreview() {
         .insight-panel__mediaOverlay {
           position: absolute;
           inset: 0;
-          background: linear-gradient(to top, rgba(15, 23, 42, 0.45) 0%, transparent 55%);
+          background: linear-gradient(to top, rgba(17, 21, 31, 0.95) 0%, rgba(17, 21, 31, 0.2) 55%, transparent 100%);
         }
         .insight-panel__badge {
           position: absolute;
@@ -324,11 +317,11 @@ export default function InsightsPreview() {
           left: 16px;
           padding: 4px 12px;
           border-radius: 999px;
-          background: #ffffff;
-          border: 1px solid #cbd5e1;
-          color: #0284c7;
+          background: rgba(3, 7, 18, 0.78);
+          border: 1px solid rgba(56, 189, 248, 0.35);
+          color: #7dd3fc;
           font-size: 0.62rem;
-          font-weight: 800;
+          font-weight: 700;
           letter-spacing: 0.16em;
           text-transform: uppercase;
         }
@@ -338,13 +331,14 @@ export default function InsightsPreview() {
           right: 16px;
           font-family: 'Orbitron', sans-serif;
           font-size: 0.68rem;
-          color: #ffffff;
-          background: #0f172a;
+          color: rgba(255, 255, 255, 0.7);
+          background: rgba(3, 7, 18, 0.72);
           padding: 4px 10px;
           border-radius: 999px;
+          border: 1px solid rgba(255, 255, 255, 0.12);
         }
         .insight-panel__body {
-          padding: 24px 26px 26px;
+          padding: 22px 26px 26px;
           display: flex;
           flex-direction: column;
           gap: 12px;
@@ -354,21 +348,21 @@ export default function InsightsPreview() {
           font-family: 'Orbitron', sans-serif;
           font-size: 1.15rem;
           font-weight: 800;
-          color: #0f172a;
+          color: #fff;
           line-height: 1.35;
           margin: 0;
         }
         .insight-panel__thesis {
-          color: #0369a1;
+          color: #7dd3fc;
           font-size: 0.88rem;
-          font-weight: 600;
+          font-weight: 500;
           line-height: 1.6;
-          border-left: 3px solid #0284c7;
+          border-left: 2px solid #38bdf8;
           padding-left: 12px;
           margin: 0;
         }
         .insight-panel__excerpt {
-          color: #475569;
+          color: rgba(255, 255, 255, 0.65);
           font-size: 0.85rem;
           line-height: 1.7;
           margin: 0;
@@ -376,7 +370,7 @@ export default function InsightsPreview() {
         .insight-panel__footer {
           margin-top: auto;
           padding-top: 14px;
-          border-top: 1px solid #e2e8f0;
+          border-top: 1px solid rgba(56, 189, 248, 0.12);
           display: flex;
           align-items: center;
           justify-content: space-between;
@@ -387,15 +381,16 @@ export default function InsightsPreview() {
           display: inline-flex;
           align-items: center;
           gap: 8px;
-          color: #334155;
+          color: rgba(255, 255, 255, 0.75);
           font-size: 0.78rem;
-          font-weight: 600;
+          font-weight: 500;
         }
         .insight-panel__dot {
           width: 6px;
           height: 6px;
           border-radius: 50%;
-          background: #0284c7;
+          background: #38bdf8;
+          box-shadow: 0 0 8px #38bdf8;
         }
         .insight-panel__cta {
           display: inline-flex;
@@ -403,9 +398,9 @@ export default function InsightsPreview() {
           gap: 6px;
           padding: 9px 18px;
           border-radius: 999px;
-          background: #0f172a;
-          border: 1px solid #0f172a;
-          color: #ffffff;
+          background: rgba(56, 189, 248, 0.14);
+          border: 1px solid rgba(56, 189, 248, 0.4);
+          color: #bae6fd;
           font-family: 'Orbitron', sans-serif;
           font-size: 0.64rem;
           font-weight: 700;
@@ -415,9 +410,9 @@ export default function InsightsPreview() {
           transition: all 0.25s ease;
         }
         .insight-panel__cta:hover {
-          background: #0284c7;
-          border-color: #0284c7;
+          background: rgba(56, 189, 248, 0.25);
           color: #fff;
+          box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
         }
         @media (max-width: 900px) {
           .insight-stage {

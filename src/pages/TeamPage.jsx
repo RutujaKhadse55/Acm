@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 
 import { useInView } from '../hooks/useInView';
 import { useScrollProgress } from '../hooks/useScrollProgress';
-import TeamShowcaseCarousel from '../components/TeamShowcaseCarousel';
+import { useTilt } from '../hooks/useTilt';
 
 /* ============================================================
    DATA — adding a new member only requires editing these arrays
@@ -34,20 +34,15 @@ const coreTeam = [
 ];
 
 const leadsTeam = [
-  { name: 'Rutuja Khadse', role: 'Team Head', domain: 'Web Team', image: '/Images/team/rutuja.jpeg', linkedin: '#', bio: 'Architects the ACM RSCOE web platform, interactive portals, and modern React user experiences.' },
-  { name: 'Nimisha Joshi', role: 'Team Head', domain: 'Design Team', image: '/Images/team/nimisha.jpeg', linkedin: '#', bio: 'Shapes visual identity, event branding, UI/UX systems, and creative assets across all chapter programs.' },
-  { name: 'Swarali Narwade', role: 'Team Head', domain: 'PR Team', image: '/Images/team/swarali.jpeg', linkedin: '#', bio: 'Drives chapter outreach, campus engagement, public relations, and student community partnerships.' },
-  { name: 'Shreyas Magar', role: 'Team Head', domain: 'Event Management', image: '/Images/team/shreyashmagar.jpeg', linkedin: '#', bio: 'Orchestrates flagship hackathons, technical seminars, logistics, and seamless on-ground event execution.' },
-  { name: 'Tejas Gokhale', role: 'Team Head', domain: 'Video Editing', image: '/Images/team/Tejas_Gokhale .jpg.jpeg', linkedin: '#', bio: 'Produces chapter aftermovies, reels, and storytelling media capturing every hackathon and milestone.' },
-  { name: 'Shivani Suryawanshi', role: 'Team Head', domain: 'AI/ML Team', image: '/Images/team/shivani.jpeg', linkedin: '#', bio: 'Leads machine learning workshops, applied AI research cohorts, and Gen-AI technical mentorship.' },
-  { name: 'Roshani Patil', role: 'Team Head', domain: 'Android Team', image: '/Images/team/roshini.jpeg', linkedin: '#', bio: 'Guides Kotlin, Jetpack Compose, and mobile application engineering initiatives across student cohorts.' },
-  { name: 'Pratik Shrishrimal', role: 'Team Head', domain: 'Sponsorship Team', image: '/Images/team/pratik.jpg', linkedin: '#', bio: 'Builds industry sponsorships, corporate collaborations, and funding support for chapter hackathons.' },
-  { name: 'Yuvraj Kadam', role: 'Team Head', domain: 'Social Media Team', image: '/Images/team/yuvraj.png', linkedin: '#', bio: 'Curates ACM RSCOE digital storytelling, campaign growth, and community highlights across social channels.' },
-];
-
-const STUDENT_TEAM_MEMBERS = [
-  ...coreTeam.map((m) => ({ ...m, group: 'core' })),
-  ...leadsTeam.map((m) => ({ ...m, group: 'leads' })),
+  { name: 'Rutuja Khadse', role: 'Team Head', domain: 'Web Team', image: '/Images/team/rutuja.jpeg', linkedin: '#' },
+  { name: 'Nimisha Joshi', role: 'Team Head', domain: 'Design Team', image: '/Images/team/nimisha.jpeg', linkedin: '#' },
+  { name: 'Swarali Narwade', role: 'Team Head', domain: 'PR Team', image: '/Images/team/swarali.jpeg', linkedin: '#' },
+  { name: 'Shreyas Magar', role: 'Team Head', domain: 'Event Management', image: '/Images/team/shreyashmagar.jpeg', linkedin: '#' },
+  { name: 'Tejas Gokhale', role: 'Team Head', domain: 'Video Editing', image: '/Images/team/Tejas_Gokhale .jpg.jpeg', linkedin: '#' },
+  { name: 'Shivani Suryawanshi', role: 'Team Head', domain: 'AI/ML Team', image: '/Images/team/shivani.jpeg', linkedin: '#' },
+  { name: 'Roshani Patil', role: 'Team Head', domain: 'Android Team', image: '/Images/team/roshini.jpeg', linkedin: '#' },
+  { name: 'Pratik Shrishrimal', role: 'Team Head', domain: 'Sponsorship Team', image: '/Images/team/pratik.jpg', linkedin: '#' },
+  { name: 'Yuvraj Kadam', role: 'Team Head', domain: 'Social Media Team', image: '/Images/team/yuvraj.png', linkedin: '#' },
 ];
 
 const teamHeroImage = '/Images/team/teamacmgroup.jpeg';
@@ -55,6 +50,17 @@ const teamHeroImage = '/Images/team/teamacmgroup.jpeg';
 /* ============================================================
    SHARED PRIMITIVES
    ============================================================ */
+
+function SectionTitle({ eyebrow, title, accentWord }) {
+  return (
+    <div className="team-section-title" aria-label={eyebrow}>
+      <p className="team-section-title__eyebrow">{eyebrow}</p>
+      <h2 className="team-section-title__h2">
+        {title} <span className="team-section-title__accent">{accentWord}</span>
+      </h2>
+    </div>
+  );
+}
 
 function PlaceholderImg({ src, alt, className = '', fallbackBg = true, rounded = false }) {
   const [broken, setBroken] = useState(false);
@@ -105,6 +111,34 @@ function PlaceholderImg({ src, alt, className = '', fallbackBg = true, rounded =
       onError={() => setBroken(true)}
       style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 20%', display: 'block' }}
     />
+  );
+}
+
+function IconLink({ href, label, kind }) {
+  const isValid = Boolean(href && href !== '#');
+  const icons = {
+    linkedin: (
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M6.94 8.5H4V20H6.94V8.5Z" fill="currentColor" />
+        <path d="M5.47 4C4.63 4 4 4.7 4 5.52C4 6.34 4.63 7.04 5.47 7.04C6.31 7.04 6.94 6.34 6.94 5.52C6.94 4.7 6.31 4 5.47 4Z" fill="currentColor" />
+        <path d="M20 20H17.06V14.35C17.06 13.03 16.78 12.19 15.48 12.19C14.36 12.19 13.98 12.95 13.98 14.2V20H11.04V8.5H13.87V9.99H13.91C14.29 9.27 15.24 8.32 16.64 8.32C19.04 8.32 20 9.86 20 12.52V20Z" fill="currentColor" />
+      </svg>
+    ),
+  };
+
+  return (
+    <a
+      href={isValid ? href : undefined}
+      target={isValid ? '_blank' : undefined}
+      rel={isValid ? 'noreferrer' : undefined}
+      aria-label={label}
+      className={`social-icon ${isValid ? '' : 'social-icon--disabled'}`}
+      onClick={(e) => {
+        if (!isValid) e.preventDefault();
+      }}
+    >
+      {icons[kind]}
+    </a>
   );
 }
 
@@ -323,75 +357,49 @@ function TeamHero() {
 }
 
 /* ============================================================
-   FACULTY COORDINATORS (Light Editorial Layout Matching Profile View)
+   FACULTY SPOTLIGHT
    ============================================================ */
 
-function FacultyEditorialCard({ data, index, total }) {
-  const parts = data.name.split(' ');
-  const lead = parts.slice(0, -1).join(' ');
-  const last = parts[parts.length - 1] || '';
+function FacultySpotlight({ data }) {
+  const cardRef = useRef(null);
+  const [spot, setSpot] = useState({ x: 50, y: 50 });
+  const [ref, inView] = useInView({ threshold: 0.25, once: true });
+
+  const onMouseMove = (e) => {
+    const el = cardRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    setSpot({
+      x: ((e.clientX - rect.left) / rect.width) * 100,
+      y: ((e.clientY - rect.top) / rect.height) * 100,
+    });
+  };
 
   return (
-    <div className="tsc-faculty-item">
-      <div className="tsc-detail-topbar">
-        <span className="tsc-detail-kicker">
-          {data.role} • {data.department}
-        </span>
-        <span className="tsc-counter-tot">
-          {index + 1} / {total}
-        </span>
-      </div>
-
-      <h3 className="tsc-detail-nameBanner">
-        {lead && <span className="tsc-detail-nameMuted">{lead} </span>}
-        <span>{last}</span>
-      </h3>
-
-      <div className="tsc-detail-grid">
-        <div className="tsc-detail-photo">
-          <PlaceholderImg src={data.image} alt={data.name} />
-        </div>
-
-        <div className="tsc-detail-panel">
-          <div className="tsc-detail-topRow">
-            <p className="tsc-detail-bio">{data.bio}</p>
-
-            <div className="tsc-seal" aria-hidden="true">
-              <svg viewBox="0 0 100 100" className="tsc-seal-spin">
-                <defs>
-                  <path
-                    id={`facultySealPath-${index}`}
-                    d="M 50, 50 m -36, 0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0"
-                  />
-                </defs>
-                <text
-                  fill="#0369a1"
-                  fontSize="7.4"
-                  fontWeight="800"
-                  fontFamily="Orbitron, sans-serif"
-                  letterSpacing="2"
-                >
-                  <textPath href={`#facultySealPath-${index}`}>
-                    • ACM RSCOE • CHAPTER MENTOR
-                  </textPath>
-                </text>
-              </svg>
-              <span className="tsc-seal-core">ACM</span>
-            </div>
+    <div className="container-1300" style={{ padding: '26px 0 18px' }}>
+      <div
+        ref={ref}
+        className={`faculty-spotlight ${inView ? 'faculty-spotlight--in' : ''}`}
+      >
+        <div className="faculty-spotlight__blueprint" aria-hidden="true" />
+        <div
+          ref={cardRef}
+          className="faculty-spotlight__card glass-card"
+          onMouseMove={onMouseMove}
+          style={{ '--sx': `${spot.x}%`, '--sy': `${spot.y}%` }}
+        >
+          <div className="faculty-spotlight__photoWrap">
+            <div className="faculty-spotlight__ring" />
+            <PlaceholderImg src={data.image} alt={data.name} rounded className="faculty-spotlight__photo" />
           </div>
 
-          <div className="tsc-detail-stats">
-            <div>
-              <div className="tsc-stat-val">{data.role}</div>
-              <div className="tsc-stat-lbl">Leadership Role</div>
-            </div>
-            <div>
-              <div className="tsc-stat-val">{data.department}</div>
-              <div className="tsc-stat-lbl">Department</div>
-            </div>
-            <div>
-              <div className="tsc-stat-val">JSPM RSCOE</div>
-              <div className="tsc-stat-lbl">Student Chapter</div>
+          <div className="faculty-spotlight__meta">
+            <div className="faculty-spotlight__name">{data.name}</div>
+            <div className="faculty-spotlight__role">{data.role}</div>
+            <div className="faculty-spotlight__dept">{data.department}</div>
+            <p className="faculty-spotlight__bio">{data.bio}</p>
+            <div className="faculty-spotlight__social">
+              <IconLink href={data.linkedin} label="LinkedIn" kind="linkedin" />
             </div>
           </div>
         </div>
@@ -400,33 +408,55 @@ function FacultyEditorialCard({ data, index, total }) {
   );
 }
 
-function FacultySection() {
-  const facultyList = [hodCoordinator, facultyCoordinator];
+/* ============================================================
+   PREMIUM PROFILE CARD (core + leads)
+   ============================================================ */
+
+function PremiumCard({ person, index, variant }) {
+  const { ref, onMouseMove, onMouseLeave } = useTilt(7);
+  const [inViewRef, inView] = useInView({ threshold: 0.15, once: true });
+
+  const setRefs = (el) => {
+    ref.current = el;
+    inViewRef.current = el;
+  };
 
   return (
-    <section className="tsc-faculty-section" aria-label="Faculty Coordinators">
-      <div className="tsc-inner">
-        <div className="tsc-faculty-header">
-          <p className="tsc-eyebrow">Department Leadership</p>
-          <h2 className="tsc-heading">
-            FACULTY <span className="tsc-heading-accent">COORDINATORS</span>
-          </h2>
-        </div>
-
-        <div className="tsc-faculty-list">
-          {facultyList.map((person, idx) => (
-            <FacultyEditorialCard
-              key={person.name}
-              data={person}
-              index={idx}
-              total={facultyList.length}
-            />
-          ))}
-        </div>
-
-        <div className="tsc-faculty-divider" aria-hidden="true" />
+    <article
+      ref={setRefs}
+      className={`premium-card premium-card--${variant} ${inView ? 'premium-card--in' : ''}`}
+      style={{ transitionDelay: `${Math.min(index, 8) * 70}ms` }}
+      onMouseMove={onMouseMove}
+      onMouseLeave={onMouseLeave}
+      role="group"
+      aria-label={`${person.name}, ${person.role}`}
+    >
+      <div className="premium-card__shine" aria-hidden="true" />
+      <div className="premium-card__imgWrap">
+        <PlaceholderImg src={person.image} alt={person.name} className="premium-card__img" />
       </div>
-    </section>
+
+      <div className="premium-card__body">
+        <div className="premium-card__name">{person.name}</div>
+        <div className="premium-card__role">{person.role}</div>
+        {person.domain && <div className="premium-card__domain">{person.domain}</div>}
+        {person.bio && <p className="premium-card__bio">{person.bio}</p>}
+
+        <div className="premium-card__social">
+          <IconLink href={person.linkedin} label="LinkedIn" kind="linkedin" />
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function PremiumGrid({ people, variant }) {
+  return (
+    <div className={`premium-grid premium-grid--${variant}`}>
+      {people.map((p, idx) => (
+        <PremiumCard key={`${p.name}-${idx}`} person={p} index={idx} variant={variant} />
+      ))}
+    </div>
   );
 }
 
@@ -442,7 +472,7 @@ export default function TeamPage() {
         paddingTop: '80px',
         background: 'linear-gradient(180deg, #030712 0%, #060d1f 100%)',
         position: 'relative',
-        overflowX: 'clip',
+        overflowX: 'hidden',
       }}
       aria-label="Team page"
     >
@@ -505,13 +535,112 @@ export default function TeamPage() {
           10%{opacity:0.9;}
           100%{transform:translate(var(--drift), -340px);opacity:0;}
         }
+
+        /* ---------------- FACULTY SPOTLIGHT ---------------- */
+        .faculty-spotlight{position:relative;}
+        .faculty-spotlight__blueprint{
+          position:absolute;inset:-30px;z-index:-1;opacity:0.18;pointer-events:none;
+          background-image:linear-gradient(rgba(56,189,248,0.5) 1px, transparent 1px),linear-gradient(90deg, rgba(56,189,248,0.5) 1px, transparent 1px);
+          background-size:42px 42px;
+          -webkit-mask-image:radial-gradient(circle at 50% 50%, black, transparent 70%);
+                  mask-image:radial-gradient(circle at 50% 50%, black, transparent 70%);
+        }
+        .faculty-spotlight__card{
+          max-width:920px;margin:0 auto;padding:30px;border-radius:24px;
+          display:flex;gap:26px;align-items:center;flex-wrap:wrap;justify-content:center;
+          position:relative;overflow:hidden;
+          opacity:0;transform:translateY(30px) scale(0.97);
+          transition:opacity 800ms cubic-bezier(.2,.9,.2,1), transform 800ms cubic-bezier(.2,.9,.2,1);
+        }
+        .faculty-spotlight--in .faculty-spotlight__card{opacity:1;transform:translateY(0) scale(1);animation:facultyFloat 6s ease-in-out 800ms infinite;}
+        @keyframes facultyFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-7px);}}
+        .faculty-spotlight__card::before{
+          content:'';position:absolute;inset:0;pointer-events:none;
+          background:radial-gradient(280px circle at var(--sx,50%) var(--sy,50%), rgba(56,189,248,0.28), transparent 65%);
+        }
+        .faculty-spotlight__photoWrap{position:relative;width:150px;height:150px;flex:0 0 auto;}
+        .faculty-spotlight__ring{position:absolute;inset:-10px;border-radius:999px;border:1px solid rgba(56,189,248,0.4);box-shadow:0 0 30px rgba(56,189,248,0.25);animation:ringPulse 3.2s ease-in-out infinite;}
+        @keyframes ringPulse{0%,100%{opacity:0.5;transform:scale(1);}50%{opacity:1;transform:scale(1.04);}}
+        .faculty-spotlight__photo{border-radius:999px;border:1px solid rgba(56,189,248,0.3);box-shadow:0 0 28px rgba(56,189,248,0.18);}
+        .faculty-spotlight__meta{text-align:left;min-width:0;max-width:480px;flex:1 1 260px;}
+        @media (max-width:640px){
+          .faculty-spotlight__card{padding:22px 16px;}
+          .faculty-spotlight__meta{text-align:center;}
+        }
+        .faculty-spotlight__name{font-family:'Orbitron',sans-serif;font-weight:900;color:#fff;letter-spacing:0.06em;font-size:1.4rem;}
+        .faculty-spotlight__role{margin-top:8px;color:rgba(56,189,248,0.95);font-family:'Inter',sans-serif;font-weight:800;font-size:1rem;}
+        .faculty-spotlight__dept{margin-top:6px;color:rgba(255,255,255,0.65);font-family:'Inter',sans-serif;font-weight:600;font-size:0.92rem;}
+        .faculty-spotlight__bio{margin:12px 0 0;color:rgba(255,255,255,0.72);font-family:'Inter',sans-serif;font-size:0.92rem;line-height:1.6;}
+        .faculty-spotlight__social{margin-top:14px;}
+
+        /* ---------------- PREMIUM GRID (core + leads) ---------------- */
+        .premium-grid{margin-top:24px;display:grid;gap:20px;grid-template-columns:repeat(3, minmax(0, 1fr));}
+        .premium-grid--core{grid-template-columns:repeat(4, minmax(0, 1fr));}
+        @media (max-width:1100px){.premium-grid--core{grid-template-columns:repeat(2, minmax(0, 1fr));}}
+        @media (max-width:980px){.premium-grid{grid-template-columns:repeat(2, minmax(0, 1fr));}}
+        @media (max-width:600px){.premium-grid,.premium-grid--core{grid-template-columns:1fr;}}
+
+        .premium-card{
+          position:relative;border-radius:22px;border:1px solid rgba(56,189,248,0.16);
+          background:rgba(255,255,255,0.025);overflow:hidden;
+          box-shadow:0 0 26px rgba(56,189,248,0.08);
+          transition:transform .35s cubic-bezier(.2,.9,.2,1), box-shadow .35s ease, border-color .35s ease, opacity .6s ease;
+          opacity:0; transform:translateY(34px) scale(0.96);
+        }
+        .premium-card--in{opacity:1;transform:translateY(0) scale(1);}
+        .premium-card:hover{box-shadow:0 0 44px rgba(56,189,248,0.28);border-color:rgba(56,189,248,0.5);}
+        .premium-card__shine{
+          position:absolute;inset:0;pointer-events:none;opacity:0;
+          background:radial-gradient(220px circle at var(--mx,50%) var(--my,50%), rgba(56,189,248,0.30), transparent 60%);
+          transition:opacity .3s ease;
+        }
+        .premium-card:hover .premium-card__shine{opacity:1;}
+        .premium-card__imgWrap{width:100%;aspect-ratio:4/3;overflow:hidden;background:rgba(56,189,248,0.06);}
+        .premium-card__img{transition:transform .5s ease;}
+        .premium-card:hover .premium-card__img{transform:scale(1.06);}
+        .premium-card__body{padding:18px 18px 20px;}
+        .premium-card__name{font-family:'Orbitron',sans-serif;font-weight:900;color:#fff;font-size:1.05rem;letter-spacing:0.04em;}
+        .premium-card__role{margin-top:6px;color:rgba(56,189,248,0.95);font-family:'Inter',sans-serif;font-weight:700;font-size:0.9rem;}
+        .premium-card__domain{margin-top:4px;color:rgba(255,255,255,0.6);font-family:'Inter',sans-serif;font-weight:600;font-size:0.82rem;text-transform:uppercase;letter-spacing:0.06em;}
+        .premium-card__bio{margin:10px 0 0;color:rgba(255,255,255,0.65);font-family:'Inter',sans-serif;font-size:0.85rem;line-height:1.55;}
+        .premium-card__social{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;}
+
+        .premium-card--in:nth-child(odd),
+        .premium-card--in:nth-child(even){animation:cardBurst .6s cubic-bezier(.2,.9,.2,1) both;}
+        @keyframes cardBurst{0%{filter:drop-shadow(0 0 0 rgba(56,189,248,0));}60%{filter:drop-shadow(0 0 18px rgba(56,189,248,0.35));}100%{filter:drop-shadow(0 0 0 rgba(56,189,248,0));}}
+
+        /* ---------------- SOCIAL ICONS ---------------- */
+        .social-icon{width:30px;height:30px;border-radius:999px;border:1px solid rgba(56,189,248,0.25);background:rgba(56,189,248,0.06);box-shadow:0 0 18px rgba(56,189,248,0.1);color:#38bdf8;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease, background .2s ease;}
+        .social-icon:hover{transform:translateY(-3px) scale(1.07);box-shadow:0 0 26px rgba(56,189,248,0.32);border-color:rgba(56,189,248,0.6);background:rgba(56,189,248,0.12);}
+        .social-icon--disabled{opacity:0.45;}
       `}</style>
 
       <TeamHero />
 
-      <FacultySection />
+      <div style={{ padding: '18px 0 6px' }}>
+        <div className="container-1300">
+          <SectionTitle eyebrow="DEPARTMENT LEADERSHIP" title="FACULTY" accentWord="MENTORS" />
+        </div>
+      </div>
 
-      <TeamShowcaseCarousel members={STUDENT_TEAM_MEMBERS} />
+      <FacultySpotlight data={hodCoordinator} />
+      <FacultySpotlight data={facultyCoordinator} />
+
+      <div style={{ padding: '36px 0 10px' }}>
+        <div className="container-1300">
+          <SectionTitle eyebrow="CORE COMMITTEE" title="CORE" accentWord="COMMITTEE" />
+          <PremiumGrid people={coreTeam} variant="core" />
+        </div>
+      </div>
+
+      <div style={{ padding: '54px 0 10px' }}>
+        <div className="container-1300">
+          <SectionTitle eyebrow="TEAM HEADS" title="TEAM" accentWord="HEADS" />
+          <PremiumGrid people={leadsTeam} variant="leads" />
+        </div>
+      </div>
+
+      <div style={{ height: 64 }} />
     </main>
   );
 }
