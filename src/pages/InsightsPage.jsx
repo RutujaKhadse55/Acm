@@ -4,16 +4,14 @@ import { Link } from 'react-router-dom';
 import {
   ChevronLeft,
   ChevronRight,
-  Lightbulb,
   ShieldCheck,
   ExternalLink,
   ArrowRight,
   Layers,
   Sparkles,
   UserCheck,
-  Users,
 } from 'lucide-react';
-import TechBlogsSection from '../components/TechBlogsSection';
+import ParallaxShowcaseBand from '../components/ParallaxShowcaseBand';
 
 const CHRONICLES = [
   {
@@ -137,54 +135,6 @@ const CHRONICLES = [
   },
 ];
 
-const HACKATHON_AWARENESS_PHOTOS = [
-  {
-    src: '/Images/hackathon awarness/WhatsApp Image 2026-12-04 at 5.40.16 PM.jpeg',
-    caption: 'ACM members addressing students during the Hackathon Awareness session',
-  },
-  {
-    src: '/Images/hackathon awarness/WhatsApp Image 2026-12-04 at 5.40.16 PM (1).jpeg',
-    caption: 'Interactive peer discussion on team roles, ideation, and hackathon strategy',
-  },
-  {
-    src: '/Images/hackathon awarness/WhatsApp Image 2026-12-04 at 5.40.16 PM (2).jpeg',
-    caption: 'Guiding students on MVP building, GitHub collaboration, and jury pitching',
-  },
-];
-
-const IDEAS_LAB = [
-  {
-    num: '01',
-    title: '3-Stage Product Sprints (Trinity)',
-    desc: 'Fusing UI/UX design, engineering execution, and live product pitching into one unified student challenge.',
-  },
-  {
-    num: '02',
-    title: 'Inclusive Tech Arenas (Vibe Check)',
-    desc: 'Lowering entry anxiety with creative wrong-answers rounds and mystery team challenges across all branches.',
-  },
-  {
-    num: '03',
-    title: 'Peer-to-Peer TechExplore',
-    desc: 'Student-run live demo booths exploring emerging domains like AR/VR, blockchain, RPA, and generative AI.',
-  },
-  {
-    num: '04',
-    title: 'Senior–Junior Family Mentorship',
-    desc: 'A close-knit family culture where seniors guide juniors through projects, hackathons, placements, and freshman onboarding.',
-  },
-  {
-    num: '05',
-    title: 'Community Tech Outreach',
-    desc: 'Extending computing curiosity beyond campus through Children’s Day coding sessions and alumni mentorship.',
-  },
-  {
-    num: '06',
-    title: 'Member-Led Hackathon Awareness',
-    desc: 'Peer-driven orientation drives conducted by ACM members to prepare newcomers for national hackathons.',
-  },
-];
-
 export default function InsightsPage() {
   const [active, setActive] = useState(0);
   const current = CHRONICLES[active];
@@ -199,7 +149,7 @@ export default function InsightsPage() {
         paddingTop: '80px',
         background: 'linear-gradient(180deg, #030712 0%, #060d1f 100%)',
         position: 'relative',
-        overflowX: 'hidden',
+        overflowX: 'clip',
       }}
       aria-label="Chapter Insights and ACM Spirit"
     >
@@ -412,106 +362,24 @@ export default function InsightsPage() {
         </section>
 
         {/* ── Hackathon Awareness Spotlight (Conducted by ACM Members) ── */}
-        <section
-          id="hackathon-awareness"
-          aria-label="Hackathon Awareness by ACM Members"
-          className="glass-card"
-          style={{
-            padding: '30px',
-            background: 'linear-gradient(135deg, rgba(244, 114, 182, 0.08), rgba(56, 189, 248, 0.06), rgba(3, 7, 18, 0.9))',
-            border: '1px solid rgba(56, 189, 248, 0.25)',
-          }}
-        >
-          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '14px', marginBottom: '18px' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-              <Users size={20} color="#38bdf8" />
-              <div>
-                <div style={{ color: '#f472b6', fontSize: '0.64rem', letterSpacing: '0.2em', textTransform: 'uppercase', fontWeight: 700 }}>
-                  Peer Mentorship Initiative • Conducted by ACM Members
-                </div>
-                <h2 style={{ fontFamily: 'Orbitron, sans-serif', fontSize: '1.3rem', fontWeight: 900, letterSpacing: '0.06em', textTransform: 'uppercase', color: '#fff', margin: '3px 0 0' }}>
-                  HACKATHON <span style={{ color: '#38bdf8' }}>AWARENESS</span> DRIVE
-                </h2>
-              </div>
-            </div>
-            <span
-              style={{
-                padding: '6px 14px',
-                borderRadius: '999px',
-                background: 'rgba(56,189,248,0.12)',
-                border: '1px solid rgba(56,189,248,0.35)',
-                color: '#7dd3fc',
-                fontSize: '0.7rem',
-                fontWeight: 700,
-              }}
-            >
-              Led by ACM RSCOE Members
-            </span>
-          </div>
-
-          <p style={{ color: 'rgba(255,255,255,0.74)', fontSize: '0.9rem', lineHeight: 1.75, maxWidth: '900px', marginBottom: '22px' }}>
-            Hackathon Awareness is organized and conducted directly by ACM RSCOE student members—sharing practical playbooks on problem selection, Git &amp; GitHub teamwork, rapid MVP building, and confident pitching so every student can step into hackathons prepared.
-          </p>
-
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '16px' }}>
-            {HACKATHON_AWARENESS_PHOTOS.map((photo, idx) => (
-              <figure
-                key={photo.src}
-                style={{
-                  margin: 0,
-                  borderRadius: '14px',
-                  overflow: 'hidden',
-                  border: '1px solid rgba(56,189,248,0.2)',
-                  background: 'rgba(3,7,18,0.72)',
-                }}
-              >
-                <div style={{ height: '190px', overflow: 'hidden' }}>
-                  <img
-                    src={encodeURI(photo.src)}
-                    alt={`Hackathon Awareness by ACM members ${idx + 1}`}
-                    style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 25%' }}
-                  />
-                </div>
-                <figcaption style={{ padding: '12px 14px', color: 'rgba(255,255,255,0.72)', fontSize: '0.78rem', lineHeight: 1.5 }}>
-                  {photo.caption}
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-        </section>
-
-        {/* ── Technical Blogs (6 Student-Authored Articles) ────── */}
-        <TechBlogsSection />
-
-        {/* ── Ideas Lab (Circuit-styled cards matching Achievements) ── */}
-        <section aria-label="Chapter ideas lab">
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '22px' }}>
-            <Lightbulb size={20} color="#38bdf8" />
-            <h2 style={{ fontFamily: 'Orbitron, sans-serif', fontSize: '1.35rem', fontWeight: 900, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#fff' }}>
-              IDEAS <span style={{ color: '#38bdf8' }}>LAB</span>
-            </h2>
-          </div>
-
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '18px' }}>
-            {IDEAS_LAB.map((idea) => (
-              <div
-                key={idea.title}
-                className="glass-card hover-glow"
-                style={{ padding: '22px', position: 'relative', overflow: 'hidden', display: 'flex', flexDirection: 'column', gap: '10px' }}
-              >
-                <span style={{ fontFamily: 'Orbitron, sans-serif', color: '#38bdf8', fontSize: '0.68rem', fontWeight: 800, letterSpacing: '0.2em' }}>
-                  IDEA // {idea.num}
-                </span>
-                <h3 style={{ fontFamily: 'Orbitron, sans-serif', fontSize: '0.95rem', fontWeight: 800, color: '#fff', lineHeight: 1.35 }}>
-                  {idea.title}
-                </h3>
-                <p style={{ color: 'rgba(255,255,255,0.62)', fontSize: '0.84rem', lineHeight: 1.65 }}>
-                  {idea.desc}
-                </p>
-              </div>
-            ))}
-          </div>
-        </section>
+        <div style={{ marginLeft: 'calc(-50vw + 50%)', marginRight: 'calc(-50vw + 50%)', width: '100vw' }}>
+          <ParallaxShowcaseBand
+            id="insights-editorial"
+            eyebrow="Peer Mentorship • Conducted by ACM Members"
+            word="AWARENESS"
+            badge="Hackathon Awareness Drive • ACM RSCOE"
+            caption="Organized directly by ACM RSCOE members to guide newcomers on ideation, balanced team formation, Git workflows, and confident jury pitching."
+            ctaLabel="Read Tech Blogs"
+            ctaTo="/blogs"
+            theme="light"
+            photos={[
+              { src: '/Images/hackathon awarness/WhatsApp Image 2026-12-04 at 5.40.16 PM.jpeg', alt: 'Hackathon Awareness Session 1', speed: -45 },
+              { src: '/Images/hackathon awarness/WhatsApp Image 2026-12-04 at 5.40.16 PM (1).jpeg', alt: 'Hackathon Awareness Discussion', speed: -95 },
+              { src: '/Images/hackathon awarness/WhatsApp Image 2026-12-04 at 5.40.16 PM (2).jpeg', alt: 'Hackathon Awareness Mentorship', speed: -35 },
+              { src: '/Images/team/teamacmgroup.jpeg', alt: 'ACM RSCOE Chapter Family', speed: -80 },
+            ]}
+          />
+        </div>
 
         {/* ── ACM Spirit & Activity Record Charter ─────────────── */}
         <section

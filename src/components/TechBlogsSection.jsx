@@ -275,7 +275,7 @@ fun EventsScreen(uiState: EventsUiState, onEventClick: (String) -> Unit) {
     readTime: '10 min read',
     published: '2026',
     tags: ['Intel', 'OpenVINO', 'Edge AI', 'INT8 Quantization'],
-    accent: '#2563eb',
+    accent: '#4f46e5',
     intro:
       'Relying exclusively on cloud GPU APIs creates high network latency, recurring bills, and privacy risks—especially in robotics, smart agriculture, and healthcare prototypes. Modern Intel Core processors, integrated Arc GPUs, and NPUs can run vision and language models locally at high FPS when compiled through Intel OpenVINO.',
     sections: [

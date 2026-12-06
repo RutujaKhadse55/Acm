@@ -252,7 +252,6 @@ export default function WinterSummerSchools() {
       style={{
         padding: '110px 0',
         position: 'relative',
-        borderTop: '1px solid rgba(56,189,248,0.08)',
       }}
     >
       <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 24px', position: 'relative', zIndex: 1 }}>

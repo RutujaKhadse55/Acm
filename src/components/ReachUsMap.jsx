@@ -18,7 +18,6 @@ export default function ReachUsMap() {
         position: 'relative',
         padding: '96px 0 110px',
         overflow: 'hidden',
-        borderTop: '1px solid rgba(56,189,248,0.1)',
       }}
     >
       {/* Ambient glow */}
